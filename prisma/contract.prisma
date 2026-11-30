@@ -5,7 +5,7 @@
 // where an Author can have many Articles, and each Article belongs to one Author.
 model Author {
   id        Int                @id() @default(autoincrement())
-  createdAt DateTime           @default(now()) @map("created_at")
+  createdAt temporal.CreatedAt @map("created_at")
   email     String             @unique()
   name      String?
   updatedAt temporal.UpdatedAt @map("updated_at")
@@ -23,7 +23,7 @@ model Article {
   id          Int                @id() @default(autoincrement())
   authorId    Int                @map("author_id")
   content     String?
-  createdAt   DateTime           @default(now()) @map("created_at")
+  createdAt   temporal.CreatedAt @map("created_at")
   title       String
   updatedAt   temporal.UpdatedAt @map("updated_at")
 
