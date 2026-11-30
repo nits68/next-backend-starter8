@@ -16,7 +16,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:drop": "tsx prisma/drop.ts",
     "db:setup": "prisma contract emit && prisma db init && tsx prisma/seed.ts",
-    "db:infer1": "npx prisma contract infer --output ./prisma/contract.prisma",
+    "db:infer1": "npx prisma contract infer",
     "db:infer2": "npx prisma contract emit && npx prisma db sign"
   },
   "dependencies": {
