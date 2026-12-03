@@ -66,7 +66,7 @@ A parancssorban (`cmd`) ez akkor fordul elő, ha a mappába kisbetűvel lépsz b
 
 ### 2.2 A projekt csomagjai és a Prisma inicializálása
 
-> npm i -D prettier typescript-eslint tsx<br>
+> npm i -D eslint@10 @eslint/js@10 prettier typescript-eslint tsx<br>
 > npx prisma@latest orm init --yes --target postgres --authoring psl --schema-path prisma/contract.prisma --write-env<br>
 > npm install-scripts deny esbuild unrs-resolver<br>
 
@@ -77,15 +77,17 @@ A parancssorban (`cmd`) ez akkor fordul elő, ha a mappába kisbetűvel lépsz b
 | `prisma`               | `^8.0.0-rc.36` | a parancssori eszköz (fejlesztői függőség)                                          |
 | `@prisma/orm-postgres` | `^8.0.0-rc.25` | ugyanazt a belső `@prisma/orm-toolchain`-t kell használnia, mint a `prisma` CLI-nek |
 | `@prisma/cli-engine`   | `^0.10.4`      | a `prisma.config.ts` ebből importál, a CLI-vel egyező verzió kell                   |
-| `next`                 | `16.4.6`       | pontos verzió: a `create-next-app` eleve így telepíti                               |
-| `eslint-config-next`   | `16.4.6`       | pontos verzió: a `next`-tel azonos verziónak kell lennie                            |
+| `next`                 | `16.5.0`       | pontos verzió: a `create-next-app` eleve így telepíti                               |
+| `eslint-config-next`   | `16.5.0`       | pontos verzió: a `next`-tel azonos verziónak kell lennie                            |
+| `eslint`, `@eslint/js` | `^10`          | a két csomag fő verziójának egyeznie kell                                           |
 
 A Prisma 8 RC-i között nemcsak hibajavítások, hanem írásmód-változások is vannak (pl. a dátummezőknél, 7. pont). A `^8.0.0-rc.36` a későbbi 8.0.0 RC-ket és a végleges 8.x kiadásokat is megengedi, ezért egy új gépen futtatott `npm install` újabb RC-t hozhat, mint amivel a sablon készült. Telepítés után ezért mindig ellenőrizd, hogy `npm ls @prisma/orm-framework` és `npm ls @prisma/cli-engine` egyetlen verziót mutat-e (lásd 2.4), és fusson le hiba nélkül az `npx prisma contract emit`. A többi csomag (`dotenv`, `prettier`, `tsx`, `typescript` stb.) is `^`-jellel szerepel.
 
 A csomagok:
 
 - `prettier`: kódformázó (a VS Code Prettier bővítménye ezt használja)
-- `typescript-eslint`: az ESLint TypeScript szabályai. Az `eslint.config.mjs` által használt `@eslint/js` csomagot nem kell külön telepíteni, mert az ESLint (a `create-next-app` a 9-es verziót telepíti) a hozzá illő verziót magával hozza. Verziószám nélkül ne is telepítsd: az `@eslint/js` legújabb verziója a 10-es, amely ESLint 10-et igényel, ezért `ERESOLVE` hibát ad.
+- `eslint@10`, `@eslint/js@10`: a `create-next-app` már ESLint 10-et telepít. Az `eslint.config.mjs` által használt `@eslint/js` csomagot az ESLint 10 már nem hozza magával (a 9-es még igen), ezért külön kell telepíteni, az ESLint-tel azonos fő verzióval.
+- `typescript-eslint`: az ESLint TypeScript szabályai
 - `tsx`: TypeScript scriptek (pl. seed) futtatása fordítás nélkül
 
 Az `orm init` kapcsolói:
@@ -153,11 +155,23 @@ Telepítés után: `npm ls @prisma/orm-framework` – csak egyféle verziószám
 }
 ```
 
-Ha a két csomag később ismét ugyanazt a verziót használja, az `overrides` bejegyzést törölni kell (`npm pkg delete overrides`), különben egy régebbi belső verziót kényszerítene a projektbe.
+Ha a két csomag később ismét ugyanazt a verziót használja, az `overrides` bejegyzést törölni kell (`npm pkg delete "overrides.@prisma/orm-toolchain"`), különben egy régebbi belső verziót kényszerítene a projektbe. A többi `overrides` bejegyzés (lásd lent, ESLint 10) maradjon.
+
+**`npm warn ERESOLVE overriding peer dependency ... eslint-plugin-import / eslint-plugin-jsx-a11y / eslint-plugin-react`:** az `eslint-config-next` ezt a három csomagot hozza magával, és ezek hivatalosan még csak az ESLint 9-et támogatják. Az npm ezért figyelmeztet, majd ESLint 10-zel telepít (működik). A sablon `package.json`-jában lévő bejegyzés elnémítja a figyelmeztetéseket:
+
+```json
+"overrides": {
+  "eslint-plugin-import": { "eslint": "$eslint" },
+  "eslint-plugin-jsx-a11y": { "eslint": "$eslint" },
+  "eslint-plugin-react": { "eslint": "$eslint" }
+}
+```
+
+A `$eslint` a projekt saját `eslint` verziójára (`^10`) utal. Ha a három csomag új verziója már hivatalosan támogatja az ESLint 10-et, a bejegyzés törölhető.
 
 **`npm warn ERESOLVE overriding peer dependency ... @effect/vitest ... effect`:** a Prisma CLI korábbi verzióinál a felhős telepítő rész (Prisma Composer) belső függőségei között volt egy verzióütközés (az `alchemy` újabb `@effect/vitest`-et kért, mint amilyen `effect` verziót a Composer rögzített). Az npm feloldotta, ezért csak figyelmeztetés volt, és egy `overrides` bejegyzés a `package.json`-ban eltüntette. A `prisma@8.0.0-rc.27` óta már nem jelentkezik, ezért a bejegyzés törölve lett. Ha egy későbbi verziónál mégis előjönne a figyelmeztetés, az `"overrides": { "@effect/vitest": "<a Composer által kért verzió>" }` bejegyzéssel ismét elnémítható.
 
-**`npm audit`:** a `prisma@8.0.0-rc.36`, az `@prisma/orm-postgres@8.0.0-rc.25` és a `next@16.4.6` mellett (2026. november 26.) az `npm audit` és az `npm audit --omit=dev` is `found 0 vulnerabilities` eredményt ad. Ha mégis talál valamit, az új hiba.
+**`npm audit`:** a `prisma@8.0.0-rc.36`, az `@prisma/orm-postgres@8.0.0-rc.25` és a `next@16.5.0` mellett (2026. december 3.) az `npm audit --omit=dev` `found 0 vulnerabilities` eredményt ad, az `npm audit` pedig `1 high severity vulnerability`-t: a `tar` csomagot, amely a `prisma` CLI felhős részéből jön (`@prisma/compute-sdk` → `@vercel/nft` → `@mapbox/node-pre-gyp` → `tar@7`). A javítás a `tar` 8-as fő verziójában van, amelyet a `@mapbox/node-pre-gyp` még nem enged, ezért a Prisma CLI frissítéséig marad. A futó alkalmazást nem érinti (csak fejlesztői függőség), a sablon semmilyen tar-archívumot nem bont ki. Ha más tételt is talál, az új hiba.
 
 **`27 high severity vulnerabilities`** (régebbi verziók, `prisma@8.0.0-rc.34` és `@prisma/orm-postgres@8.0.0-rc.24` mellett): mind a 27 ugyanabból az egy hibából jön, a `picomatch` csomag ReDoS-sérülékenységéből ([GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)). Ez a `picomatch` összes verzióját érinti, ezért jelenleg nincs olyan verzió, amelyre frissíteni lehetne. A `picomatch` fájlnév-minták (pl. `**/*.ts`) illesztésére szolgál, és a lista azért ilyen hosszú, mert minden csomag külön megjelenik, amely közvetve rá épül: a `prisma` parancssori eszköz (`@vercel/nft`, `alchemy`, Prisma Composer), az ESLint-csomagok (`typescript-eslint`, `eslint-config-next`) és az `@prisma/orm-postgres` is (`tinyglobby`-n keresztül). A hiba csak akkor jelent veszélyt, ha a mintát egy támadó adhatja meg; a sablonban a minták a csomagokban rögzítettek, a felhasználó által küldött adatok nem jutnak el hozzájuk. A futó alkalmazás függőségeit így lehet külön ellenőrizni:
 
@@ -1196,7 +1210,8 @@ A kérések a `tests.http` állományban vannak (VS Code REST Client, a projekt 
   - `password authentication failed for user '...'`: rossz a jelszó, vagy (Neonon) a hostnévben helyőrző maradt (6.3 pont),
   - `database "..." does not exist`: nincs létrehozva az adatbázis, vagy kimaradt az URL-ből az adatbázisnév (`/neondb`, `/mydb`).
 - **`CONTRACT.MARKER_READ_FAILED` … `Postgres driver not connected`** (pl. a seed vagy egy végpont futásakor): a program nem kapott connection stringet: üres vagy hiányzik a `.env`, vagy nincs benne `DATABASE_URL`. Ha a `.env` véletlenül kiürült, a VS Code-ban a **Timeline** panelen (vagy **Local History: Find Entry to Restore**) visszaállítható.
-- **`npm error ERESOLVE ... @eslint/js`:** az `@eslint/js` csomagot nem kell külön telepíteni, az ESLint magával hozza (2.2 pont). Ha mégis kell, csak az ESLint-tel egyező fő verzióval: `npm i -D @eslint/js@9`.
+- **`npm error ERESOLVE ... @eslint/js`:** az `@eslint/js` fő verziójának egyeznie kell az ESLint-ével (2.2 pont): ESLint 10 mellett `npm i -D @eslint/js@10`.
+- **`Cannot find package '@eslint/js'`** (`npx eslint .` futtatásakor): ESLint 10 mellett az `@eslint/js` csomagot külön kell telepíteni: `npm i -D @eslint/js@10` (2.2 pont).
 - **`npm warn allow-scripts ...`:** lásd 2.3 pont.
 - **`SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'`:** a `pg` driver figyelmeztetése, a működést nem befolyásolja. A `DATABASE_URL`-ben és a `DIRECT_URL`-ben `sslmode=verify-full`-lal eltűnik.
 - **A `.env` betöltése:** a Next.js magától betölti, a Prisma CLI a `prisma.config.ts`, a saját scriptek (pl. seed) a `prisma/db.ts` `import "dotenv/config"` sora miatt.

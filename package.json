@@ -22,20 +22,32 @@
   "dependencies": {
     "@prisma/orm-postgres": "^8.0.0-rc.25",
     "dotenv": "^18.0.10",
-    "next": "16.4.6",
+    "next": "16.5.0",
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10",
     "@prisma/cli-engine": "^0.10.4",
     "@types/node": "^24",
     "@types/react": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
     "prettier": "^3.10.1",
     "prisma": "^8.0.0-rc.36",
     "tsx": "^4.23.15",
     "typescript": "^5",
     "typescript-eslint": "^8.74.0"
+  },
+  "overrides": {
+    "eslint-plugin-import": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-react": {
+      "eslint": "$eslint"
+    }
   },
   "allowScripts": {
     "esbuild": false,

@@ -13,13 +13,15 @@ This is a **Next.js 16 REST API starter** (App Router route handlers, no UI) usi
 | `prisma` (CLI, devDependency)            | `^8.0.0-rc.36`   | `^` range, as installed by `prisma orm init`            |
 | `@prisma/orm-postgres` (runtime library) | `^8.0.0-rc.25`   | `^` range, must match the CLI's `@prisma/orm-toolchain` |
 | `@prisma/cli-engine`                     | `^0.10.4`        | `^` range, `prisma.config.ts` imports from it           |
-| `next` / `eslint-config-next`            | `16.4.6`         | pinned, must stay equal                                 |
+| `next` / `eslint-config-next`            | `16.5.0`         | pinned, must stay equal                                 |
+| `eslint` / `@eslint/js`                  | `^10`            | same major; `@eslint/js` is a direct devDependency      |
 | `pg`                                     | `^8.23.1`        | runtime dependency                                      |
 | Node.js                                  | 22.18+ or 24.11+ |                                                         |
 
 - **Do not change pinned versions** (`next`, `eslint-config-next`), do not add `^` to them, and do not run `npm audit fix` / `npm audit fix --force`. Even without `--force` it downgrades `@prisma/orm-postgres` to an old dev build (`8.0.0-rc.9-dev.13`). With `--force` it also downgrades `prisma` to v7, `eslint-config-next` to 14.x and `typescript-eslint` to an old version.
 - The `prisma` CLI and `@prisma/orm-postgres` must use the same internal `@prisma/orm-toolchain` version, and `@prisma/cli-engine` must resolve to the version the `prisma` CLI depends on. Because all three use `^` ranges, a fresh `npm install` can pull a newer RC: after every install, `npm ls @prisma/orm-framework` and `npm ls @prisma/cli-engine` must each show a single version and `npx prisma contract emit` must succeed. See README sections 2.2 and 2.4.
-- `npm audit` and `npm audit --omit=dev` both report 0 vulnerabilities (prisma rc.36 / orm-postgres rc.25, 26 Nov 2026). Any audit finding is new and must be reported to the user. See README section 2.4.
+- `package.json` has `overrides` that accept ESLint 10 for `eslint-plugin-import`, `eslint-plugin-jsx-a11y` and `eslint-plugin-react` (dependencies of `eslint-config-next` that still declare ESLint 9 as their peer), so `npm install` prints no `ERESOLVE` warnings. Keep them.
+- `npm audit --omit=dev` reports 0 vulnerabilities; `npm audit` reports 1 high (`tar` via `prisma` → `@prisma/compute-sdk` → `@vercel/nft` → `@mapbox/node-pre-gyp`, dev-only, the fix is a new `tar` major) (next 16.5.0 / prisma rc.36 / orm-postgres rc.25, 3 Dec 2026). Any other audit finding is new and must be reported to the user. See README section 2.4.
 
 ## Environment and commands
 
@@ -195,23 +197,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-<!-- BEGIN:nextjs-agent-feedback -->
+<!-- BEGIN:nextjs-agent-upgrade -->
 
-## Report Next.js feedback
+## Next.js upgrade reminders
 
-The project owner enabled `experimental.agentFeedback`, authorizing this feedback pass. When enabled, `next dev` writes this block and restores it if removed. Commit `AGENTS.md` with your work to keep the tree clean.
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
-During the current user request, retain anonymized facts as feedback candidates for meaningful or recurring Next.js issues:
-
-- Crashes, hangs, OOMs, or unexpected slowness
-- Incorrect behavior, output, errors, or diagnostics
-- Missing, unclear, or conflicting documentation
-- Unexpected CLI, codemod, Skill, or upgrade behavior and non-obvious workarounds
-
-Continue the current user request without reporting immediately. Routine debugging is not feedback. Verify changes before retaining them as feedback candidates. Never retain code, logs, paths, URLs, secrets, personal information, or project-specific data.
-
-Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
-
-Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
-
-<!-- END:nextjs-agent-feedback -->
+<!-- END:nextjs-agent-upgrade -->
