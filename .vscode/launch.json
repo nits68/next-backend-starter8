@@ -9,7 +9,7 @@
       "resolveSourceMapLocations": [
         "${workspaceFolder}/**",
         "!**/node_modules/**",
-        "!**/.next/dev/server/chunks/turbopack*/**",
+        "!**/.next/**/turbopack*/**",
         "!${workspaceFolder}/[0-9]-*/**"
       ]
     },
