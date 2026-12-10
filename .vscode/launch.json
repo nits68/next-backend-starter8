@@ -2,16 +2,27 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Next.js: debug API (server-side)",
+      "name": "Debug server-side",
       "type": "node-terminal",
       "request": "launch",
-      "command": "npm run dev -- --inspect"
+      "command": "npm run dev -- --inspect",
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**",
+        "!**/.next/**/turbopack*/**",
+        "!${workspaceFolder}/[0-9]-*/**"
+      ]
     },
     {
-      "name": "Prisma: debug seed",
+      "name": "Debug seed",
       "type": "node-terminal",
       "request": "launch",
-      "command": "npm run db:seed"
+      "command": "npm run db:seed",
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**",
+        "!${workspaceFolder}/[0-9]-*/**"
+      ]
     }
   ]
 }

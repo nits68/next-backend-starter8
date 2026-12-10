@@ -10,7 +10,7 @@ model Author {
   username  String?
   articles  Article[]
 
-  @@check(expression: sql`(email ~~ '%_@_%._%'::text)`, map: "author_email_format_58ffc0a7")
+  @@check(expression: sql`(email ~~ '%_@_%._%'::text)`, name: "author_email_format")
   @@map("author")
 }
 
@@ -27,6 +27,6 @@ model Article {
   author      Author    @relation(fields: [authorId], references: [id], map: "article_author_id_fkey")
 
   @@index([authorId], name: "article_author_id_idx")
-  @@check(expression: sql`((rating >= 1) AND (rating <= 5))`, map: "article_rating_range_5123b83d")
+  @@check(expression: sql`((rating >= 1) AND (rating <= 5))`, name: "article_rating_range")
   @@map("article")
 }

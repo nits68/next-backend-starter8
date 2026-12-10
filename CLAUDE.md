@@ -19,8 +19,8 @@ npm run db:init      # create tables in an empty database and sign it
 npm run db:update    # move a dev database to the current contract
 npm run db:verify    # check the database against the contract
 npm run db:sign      # sign the database with the current contract
-npm run db:seed      # node prisma/seed.ts (native TS type stripping)
-npm run db:drop      # node prisma/drop.ts: drops ALL tables/enums in the public schema (asks, or --yes)
+npm run db:seed      # node --env-file=.env prisma/seed.ts (native TS type stripping)
+npm run db:drop      # node --env-file=.env prisma/drop.ts: drops ALL tables/enums in the public schema (asks, or --yes)
 npm run db:studio    # Prisma Studio
 ```
 

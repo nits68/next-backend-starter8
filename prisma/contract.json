@@ -250,7 +250,8 @@
               "checks": [
                 {
                   "expression": "((rating >= 1) AND (rating <= 5))",
-                  "name": "article_rating_range_5123b83d"
+                  "name": "article_rating_range_13eac8c0",
+                  "prefix": "article_rating_range"
                 }
               ],
               "columns": {
@@ -361,7 +362,8 @@
               "checks": [
                 {
                   "expression": "(email ~~ '%_@_%._%'::text)",
-                  "name": "author_email_format_58ffc0a7"
+                  "name": "author_email_format_e4c82ce9",
+                  "prefix": "author_email_format"
                 }
               ],
               "columns": {
@@ -433,7 +435,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "cd68a740b4241695f99120e6943bc27e46090bf18e48dfa1a29cf2246be5495d"
+    "storageHash": "3222a895ed9d301c31770b6e98ee12c582de8643f76a3f1b64000dd911e4fa72"
   },
   "execution": {
     "executionHash": "3332fcc89f22dbf379b9ed592fc6d1cd0bd317f37f93031202f0647809dce407",
