@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "yoavbls.pretty-ts-errors",
+    "Prisma.prisma",
+    "ms-ossdata.vscode-pgsql",
+    "humao.rest-client",
+    "abdulowhab.json-to-ts-type",
+    "shd101wyy.markdown-preview-enhanced"
+  ],
+  "unwantedRecommendations": ["bradlc.vscode-tailwindcss"]
+}

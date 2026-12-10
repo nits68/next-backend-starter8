@@ -1,0 +1,241 @@
+{
+  "Common imports": {
+    "scope": "javascript,typescript",
+    "prefix": "íimport",
+    "body": [
+      "import { NextRequest, NextResponse } from \"next/server\";",
+      "",
+      "import { handleError } from \"@/lib/handleError\";",
+      "import { db } from \"@/prisma/db\";",
+      "",
+      ""
+    ],
+    "description": "Common imports for a route handler (db, handleError)"
+  },
+  "GETmany function": {
+    "scope": "javascript,typescript",
+    "prefix": "íGETall",
+    "body": [
+      "export async function GET() {",
+      "\ttry {",
+      "\t\tconst data = await db.orm.public.Article.include(\"author\")",
+      "\t\t\t.orderBy((e) => e.id.asc())",
+      "\t\t\t.all();",
+      "\t\treturn NextResponse.json(data);",
+      "\t} catch (error) {",
+      "\t\treturn handleError(error);",
+      "\t}",
+      "}"
+    ],
+    "description": "Prisma 8: get all records (GET)"
+  },
+  "GETsearch function": {
+    "scope": "javascript,typescript",
+    "prefix": "íGETsearch",
+    "body": [
+      "// Example: GET /api-examples/articles/search?title=film&author=anna",
+      "export async function GET(request: NextRequest) {",
+      "\ttry {",
+      "\t\t// read and validate the query parameters",
+      "\t\tconst title = request.nextUrl.searchParams.get(\"title\");",
+      "\t\tconst author = request.nextUrl.searchParams.get(\"author\");",
+      "\t\tif (!title || !author) {",
+      "\t\t\treturn NextResponse.json(",
+      "\t\t\t\t{ message: \"The title and author parameters are required!\" },",
+      "\t\t\t\t{ status: 400 },",
+      "\t\t\t);",
+      "\t\t}",
+      "",
+      "\t\tconst data = await db.orm.public.Article.include(\"author\")",
+      "\t\t\t.where((a) => a.title.ilike(`%\\${title}%`)) // condition on the N side (Article)",
+      "\t\t\t.where((a) => a.author.some((u) => u.name.ilike(`%\\${author}%`))) // condition on the 1 side (Author)",
+      "\t\t\t.orderBy((a) => a.author.name.asc()) // a relation field (name) can be used directly only in orderBy, not in where",
+      "\t\t\t.all();",
+      "",
+      "\t\treturn NextResponse.json(data);",
+      "\t} catch (error) {",
+      "\t\treturn handleError(error);",
+      "\t}",
+      "}"
+    ],
+    "description": "Prisma 8: search by two query parameters, filtering both sides of a 1:N relation (GET)"
+  },
+  "GETone function": {
+    "scope": "javascript,typescript",
+    "prefix": "íGETone",
+    "body": [
+      "type Params = { params: Promise<{ id: string }> };",
+      "",
+      "export async function GET(_request: NextRequest, { params }: Params) {",
+      "\ttry {",
+      "\t\t// read and validate the dynamic parameter",
+      "\t\tconst p = await params;",
+      "\t\t// only a positive integer is accepted (\"abc\", \"1.5\", \"-3\", \"0\" → 400)",
+      "\t\tconst id = Number(p.id);",
+      "\t\tif (!Number.isInteger(id) || id < 1) {",
+      "\t\t\treturn NextResponse.json({ message: \"Invalid id!\" }, { status: 400 });",
+      "\t\t}",
+      "\t\tconst data = await db.orm.public.Article.include(\"author\").where({ id }).first();",
+      "\t\tif (!data) {",
+      "\t\t\treturn NextResponse.json({ message: \"No such record!\" }, { status: 404 });",
+      "\t\t}",
+      "\t\treturn NextResponse.json(data);",
+      "\t} catch (error) {",
+      "\t\treturn handleError(error);",
+      "\t}",
+      "}"
+    ],
+    "description": "Prisma 8: get one record by id (GET)"
+  },
+  "POST function": {
+    "scope": "javascript,typescript",
+    "prefix": "íPOST",
+    "body": [
+      "export async function POST(request: NextRequest) {",
+      "\ttry {",
+      "\t\tconst data = (await request.json()) as any;",
+      "\t\tconst newOne = await db.orm.public.Article.create(data);",
+      "\t\treturn NextResponse.json(newOne, { status: 201 });",
+      "\t} catch (error) {",
+      "\t\treturn handleError(error);",
+      "\t}",
+      "}"
+    ],
+    "description": "Prisma 8: create a new record (POST)"
+  },
+  "PATCH function": {
+    "scope": "javascript,typescript",
+    "prefix": "íPATCH",
+    "body": [
+      "type Params = { params: Promise<{ id: string }> };",
+      "",
+      "export async function PATCH(request: NextRequest, { params }: Params) {",
+      "\ttry {",
+      "\t\t// read and validate the dynamic parameter",
+      "\t\tconst p = await params;",
+      "\t\t// only a positive integer is accepted (\"abc\", \"1.5\", \"-3\", \"0\" → 400)",
+      "\t\tconst id = Number(p.id);",
+      "\t\tif (!Number.isInteger(id) || id < 1) {",
+      "\t\t\treturn NextResponse.json({ message: \"Invalid id!\" }, { status: 400 });",
+      "\t\t}",
+      "\t\tconst data = (await request.json()) as any;",
+      "\t\tconst updated = await db.orm.public.Article.where({ id }).update(data);",
+      "\t\tif (!updated) {",
+      "\t\t\treturn NextResponse.json({ message: \"No such record!\" }, { status: 404 });",
+      "\t\t}",
+      "\t\treturn NextResponse.json(updated);",
+      "\t} catch (error) {",
+      "\t\treturn handleError(error);",
+      "\t}",
+      "}"
+    ],
+    "description": "Prisma 8: partial update by id (PATCH)"
+  },
+  "DELETE function": {
+    "scope": "javascript,typescript",
+    "prefix": "íDELETE",
+    "body": [
+      "type Params = { params: Promise<{ id: string }> };",
+      "",
+      "export async function DELETE(_request: NextRequest, { params }: Params) {",
+      "\ttry {",
+      "\t\t// read and validate the dynamic parameter",
+      "\t\tconst p = await params;",
+      "\t\t// only a positive integer is accepted (\"abc\", \"1.5\", \"-3\", \"0\" → 400)",
+      "\t\tconst id = Number(p.id);",
+      "\t\tif (!Number.isInteger(id) || id < 1) {",
+      "\t\t\treturn NextResponse.json({ message: \"Invalid id!\" }, { status: 400 });",
+      "\t\t}",
+      "\t\tconst deleted = await db.orm.public.Article.where({ id }).delete();",
+      "\t\tif (!deleted) {",
+      "\t\t\treturn NextResponse.json({ message: \"No such record!\" }, { status: 404 });",
+      "\t\t}",
+      "\t\t// successful delete, no content to return (204 No Content)",
+      "\t\treturn new NextResponse(null, { status: 204 });",
+      "\t} catch (error) {",
+      "\t\treturn handleError(error);",
+      "\t}",
+      "}"
+    ],
+    "description": "Prisma 8: delete a record by id (DELETE)"
+  },
+  "Error handling": {
+    "scope": "javascript,typescript",
+    "prefix": "íError",
+    "body": ["return handleError(error);$0"],
+    "description": "Shared error handling inside a catch block (lib/handleError.ts)"
+  },
+  "Return 400": {
+    "scope": "javascript,typescript",
+    "prefix": "íResponse400",
+    "body": ["return NextResponse.json({ message: `$0` }, { status: 400 });"],
+    "description": "Return a 400 Bad Request response with a message"
+  },
+  "Return 404": {
+    "scope": "javascript,typescript",
+    "prefix": "íResponse404",
+    "body": ["return NextResponse.json({ message: `$0` }, { status: 404 });"],
+    "description": "Return a 404 Not Found response with a message"
+  },
+  "Return 204": {
+    "scope": "javascript,typescript",
+    "prefix": "íResponse204",
+    "body": ["return new NextResponse(null, { status: 204 });$0"],
+    "description": "Return a 204 No Content response (empty body, e.g. after a successful delete)"
+  },
+  "Try-catch wrap": {
+    "scope": "javascript,typescript",
+    "prefix": "ítry",
+    "body": [
+      "try {",
+      "\t${TM_SELECTED_TEXT}$0",
+      "} catch (error) {",
+      "\treturn handleError(error);",
+      "}"
+    ],
+    "description": "Wrap the selected code in try-catch with the shared error handler (select, then Ctrl+Shift+P: Surround With Snippet)"
+  },
+  "Request body": {
+    "scope": "javascript,typescript",
+    "prefix": "íbody",
+    "body": ["const data = (await request.json()) as any;$0"],
+    "description": "Read the JSON request body as any (without Zod)"
+  },
+  "Dynamic params": {
+    "scope": "javascript,typescript",
+    "prefix": "íparams",
+    "body": [
+      "const p = await params;",
+      "const id = Number(p.id);",
+      "if (!Number.isInteger(id) || id < 1) {",
+      "\treturn NextResponse.json({ message: \"Invalid id!\" }, { status: 400 });",
+      "}$0"
+    ],
+    "description": "Read the dynamic id parameter and check that it is a positive integer"
+  },
+  "Search params": {
+    "scope": "javascript,typescript",
+    "prefix": "ísearchParams",
+    "body": ["const title = request.nextUrl.searchParams.get(\"title\") ?? \"\";"],
+    "description": "Read a query string parameter (empty string if missing)"
+  },
+  "Parse date": {
+    "scope": "javascript,typescript",
+    "prefix": "íparseDate",
+    "body": [
+      "function parseDate(value: string): Date | null {",
+      "\t// check the YYYY-MM-DD format with a regular expression",
+      "\tif (!/^\\d{4}-\\d{2}-\\d{2}\\$/.test(value)) return null;",
+      "",
+      "\t// convert the string to a date",
+      "\tconst date = new Date(value);",
+      "\t// filter out clearly invalid dates: \"2024-13-01\", \"2024-02-32\"",
+      "\tif (isNaN(date.getTime())) return null;",
+      "\t// filter out rolled-over dates: \"2024-11-31\", \"2023-02-29\"",
+      "\tif (date.toISOString().slice(0, 10) !== value) return null;",
+      "\treturn date;",
+      "}"
+    ],
+    "description": "Parse a YYYY-MM-DD string into a Date (null if the format or the date is invalid)"
+  }
+}

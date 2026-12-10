@@ -1,0 +1,40 @@
+{
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "editor.mouseWheelZoom": true,
+  "editor.wordWrap": "on",
+  "editor.minimap.enabled": false,
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "always"
+  },
+
+  // zárójelek, idézőjelek kezelése:
+  "editor.autoClosingBrackets": "beforeWhitespace",
+  "editor.autoClosingQuotes": "beforeWhitespace",
+
+  "files.eol": "\n",
+  "eslint.validate": ["typescript", "javascript"],
+  "prettier.enableDebugLogs": false,
+  "prettier.requireConfig": true,
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000,
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false,
+  "git.pruneOnFetch": true,
+  "git.autofetch": true,
+  "git.autofetchPeriod": 60,
+  "js/ts.preferences.importModuleSpecifier": "non-relative",
+  "js/ts.tsdk.path": "./node_modules/typescript/lib",
+  "workbench.editor.customLabels.patterns": {
+    "**/app/**/route.ts": "${dirname}\\Route"
+  },
+  "rest-client.environmentVariables": {
+    "$shared": {
+      "baseUrl": "http://localhost:3000"
+    }
+  },
+  "workbench.browser.openLocalhostLinks": false
+}

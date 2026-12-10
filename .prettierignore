@@ -1,0 +1,7 @@
+node_modules
+.next
+dist
+out
+# Prisma által generált állományok
+prisma/contract.d.ts
+prisma/contract.json

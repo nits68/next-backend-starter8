@@ -1,0 +1,66 @@
+{
+  "name": "next-backend-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "scripts": {
+    "postinstall": "next typegen && prisma skills sync --quiet",
+    "predev": "prisma contract emit",
+    "dev": "next dev -p 3000",
+    "prebuild": "prisma contract emit",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "format": "prettier --check --ignore-path .gitignore --ignore-path .prettierignore .",
+    "format:fix": "prettier --write --ignore-path .gitignore --ignore-path .prettierignore .",
+    "db:emit": "prisma contract emit",
+    "db:init": "prisma db init",
+    "db:update": "prisma db update",
+    "db:verify": "prisma db verify",
+    "db:sign": "prisma db sign",
+    "db:drop": "node prisma/drop.ts",
+    "db:seed": "node prisma/seed.ts",
+    "db:infer1": "npx prisma contract infer",
+    "db:infer2": "npx prisma contract emit && npx prisma db update",
+    "db:studio": "prisma studio",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@prisma/orm-family-sql": "8.0.0-rc.28",
+    "@prisma/orm-framework": "8.0.0-rc.28",
+    "@prisma/orm-postgres": "8.0.0-rc.28",
+    "@prisma/orm-target-postgres": "8.0.0-rc.28",
+    "@prisma/orm-toolchain": "8.0.0-rc.28",
+    "next": "16.5.1",
+    "pg": "^8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "temporal-polyfill": "^1.0.9",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10",
+    "@types/node": "^24",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "dotenv": "^18",
+    "eslint": "^10",
+    "eslint-config-prettier": "^10",
+    "eslint-plugin-simple-import-sort": "^14",
+    "prettier": "^3",
+    "prisma": "8.0.0-rc.42",
+    "typescript": "^5.9",
+    "typescript-eslint": "^8"
+  },
+  "overrides": {
+    "rolldown-plugin-dts": "^0.30.5",
+    "tar": "^8.1.7"
+  },
+  "allowScripts": {
+    "esbuild": true
+  }
+}

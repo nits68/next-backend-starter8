@@ -1,0 +1,86 @@
+# REST Client (humao.rest-client) tesztkérések – a baseUrl a .vscode/settings.json-ban van
+
+### ===== Article (cikk) =====
+
+### Összes cikk (a szerzővel)
+GET {{baseUrl}}/api-examples/articles
+
+### Egy cikk
+GET {{baseUrl}}/api-examples/articles/1
+
+### Hibás azonosító (400)
+GET {{baseUrl}}/api-examples/articles/abc
+
+### Hibás azonosító: nem egész szám (400)
+GET {{baseUrl}}/api-examples/articles/1.5
+
+### Nem létező cikk (404)
+GET {{baseUrl}}/api-examples/articles/999
+
+### Keresés mindkét oldalra: cím (Article) ÉS szerző neve (Author)
+GET {{baseUrl}}/api-examples/articles/search?title=film&author=anna
+
+### Keresés hiányzó paraméterrel (400)
+GET {{baseUrl}}/api-examples/articles/search?title=film
+
+### Új cikk
+POST {{baseUrl}}/api-examples/articles
+Content-Type: application/json
+
+{
+  "title": "Új cikk",
+  "content": "Teszt tartalom",
+  "authorId": 2
+}
+
+### Új cikk nem létező szerzővel (400, sqlState: 23503)
+POST {{baseUrl}}/api-examples/articles
+Content-Type: application/json
+
+{
+  "title": "Hibás cikk",
+  "authorId": 999
+}
+
+### Új cikk az opcionális mezőkkel (published, rating, publishedAt)
+POST {{baseUrl}}/api-examples/articles
+Content-Type: application/json
+
+{
+  "title": "Közzétett cikk",
+  "authorId": 3,
+  "published": true,
+  "rating": 4,
+  "publishedAt": "2026-11-21T10:00:00Z"
+}
+
+### CHECK hiba: rating nem 1-5 közötti (400, sqlState: 23514)
+POST {{baseUrl}}/api-examples/articles
+Content-Type: application/json
+
+{
+  "title": "Hibás értékelés",
+  "authorId": 3,
+  "rating": 10
+}
+
+### Ismeretlen mező a törzsben (400, unrecognized_keys)
+POST {{baseUrl}}/api-examples/articles
+Content-Type: application/json
+
+{
+  "title": "Ismeretlen mezővel",
+  "authorId": 3,
+  "foo": 123
+}
+
+### Cikk módosítása
+PATCH {{baseUrl}}/api-examples/articles/1
+Content-Type: application/json
+
+{
+  "content": "Módosított tartalom"
+}
+
+### Cikk törlése
+DELETE {{baseUrl}}/api-examples/articles/1

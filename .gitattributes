@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.ico binary
+*.png binary
+*.jpg binary
+*.svg text eol=lf
+*.woff2 binary
+
+# Prisma által generált állományok
+prisma/contract.json linguist-generated
+prisma/contract.d.ts linguist-generated
+prisma/ops.json linguist-generated
+prisma/migration.json linguist-generated
+migrations/snapshots/**/contract.json linguist-generated
+migrations/snapshots/**/contract.d.ts linguist-generated
