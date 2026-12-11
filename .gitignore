@@ -45,9 +45,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# data and backend folder for exam sources
-/data
-/backend
 
 # prisma 8: a db init / db update által írt helyi állapotfájlok
 /migrations
