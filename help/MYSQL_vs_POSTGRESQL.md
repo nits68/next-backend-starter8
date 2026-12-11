@@ -160,5 +160,6 @@ MySQL-ben a `CREATE`, `ALTER`, `DROP` azonnal véglegesít (implicit `COMMIT`), 
   **típusokban** (pl. `boolean`, tömbök, `timestamptz`) jön elő.
 - A kis-/nagybetű érzékenység a Prisma szűrőinél is számít: PostgreSQL-ben a `.like("%egri%")`
   nem találja meg az „Egri csillagok”-at, ehhez `.ilike(...)` kell.
-- A kézzel megadott `id`-jű minta adatok után a PostgreSQL-ben a sorozatot igazítani kell (5.
-  pont), a seed ezért használ `TRUNCATE ... RESTART IDENTITY`-t.
+- A seed nem ad meg `id`-t, azokat a sorozat (sequence) osztja ki, így `setval(...)` sem kell (5.
+  pont). Újrafuttatáskor a `TRUNCATE ... RESTART IDENTITY` a sorozatot is 1-re állítja, ezért az
+  `id`-k mindig 1-től, a tömbök sorrendjében jönnek létre (erre épül a cikkek `authorId`-ja).
