@@ -2,20 +2,21 @@
 // Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
 
 model Author {
-  id        Int       @id(map: "author_pkey") @default(autoincrement())
+  id        Int       @id() @default(autoincrement())
   createdAt DateTime  @default(now()) @map("created_at")
-  email     String    @unique(map: "author_email_key")
+  email     String    @unique()
   name      String?
   updatedAt DateTime  @onCreate(now()) @onUpdate(now()) @map("updated_at")
   username  String?
+
+  // connection field:
   articles  Article[]
 
-  @@check(expression: sql`(email ~~ '%_@_%._%'::text)`, name: "author_email_format")
   @@map("author")
 }
 
 model Article {
-  id          Int       @id(map: "article_pkey") @default(autoincrement())
+  id          Int       @id() @default(autoincrement())
   authorId    Int       @map("author_id")
   content     String?
   createdAt   DateTime  @default(now()) @map("created_at")
@@ -24,9 +25,11 @@ model Article {
   published   Boolean?
   rating      Int?
   publishedAt DateTime? @map("published_at")
-  author      Author    @relation(fields: [authorId], references: [id], map: "article_author_id_fkey")
 
-  @@index([authorId], name: "article_author_id_idx")
+  // connection field:
+  author      Author    @relation(fields: [authorId], references: [id])
+
+  @@index([authorId])
   @@check(expression: sql`((rating >= 1) AND (rating <= 5))`, name: "article_rating_range")
   @@map("article")
 }

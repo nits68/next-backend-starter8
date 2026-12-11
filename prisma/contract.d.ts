@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'3222a895ed9d301c31770b6e98ee12c582de8643f76a3f1b64000dd911e4fa72'>;
+  StorageHashBase<'7267a661807ca33461b2983a53d21e98e58fcd7fd3c6c5deb7ec5604c4635353'>;
 export type ExecutionHash =
   ExecutionHashBase<'3332fcc89f22dbf379b9ed592fc6d1cd0bd317f37f93031202f0647809dce407'>;
 export type ProfileHash =
@@ -419,7 +419,7 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
               };
-              primaryKey: { readonly columns: readonly ['id']; readonly name: 'article_pkey' };
+              primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [];
               indexes: readonly [
                 {
@@ -441,7 +441,6 @@ type ContractBase = Omit<
                     readonly tableName: 'author';
                     readonly columns: readonly ['id'];
                   };
-                  readonly name: 'article_author_id_fkey';
                 },
               ];
             };
@@ -491,10 +490,8 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
               };
-              primaryKey: { readonly columns: readonly ['id']; readonly name: 'author_pkey' };
-              uniques: readonly [
-                { readonly columns: readonly ['email']; readonly name: 'author_email_key' },
-              ];
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['email'] }];
               indexes: readonly [];
               foreignKeys: readonly [];
             };

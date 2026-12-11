@@ -323,7 +323,6 @@
                   "index": {
                     "name": "article_author_id_idx_f3862461"
                   },
-                  "name": "article_author_id_fkey",
                   "source": {
                     "columns": [
                       "author_id"
@@ -353,19 +352,11 @@
               "primaryKey": {
                 "columns": [
                   "id"
-                ],
-                "name": "article_pkey"
+                ]
               },
               "uniques": []
             },
             "author": {
-              "checks": [
-                {
-                  "expression": "(email ~~ '%_@_%._%'::text)",
-                  "name": "author_email_format_e4c82ce9",
-                  "prefix": "author_email_format"
-                }
-              ],
               "columns": {
                 "created_at": {
                   "codecId": "pg/timestamptz-date@1",
@@ -417,15 +408,13 @@
               "primaryKey": {
                 "columns": [
                   "id"
-                ],
-                "name": "author_pkey"
+                ]
               },
               "uniques": [
                 {
                   "columns": [
                     "email"
-                  ],
-                  "name": "author_email_key"
+                  ]
                 }
               ]
             }
@@ -435,7 +424,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "3222a895ed9d301c31770b6e98ee12c582de8643f76a3f1b64000dd911e4fa72"
+    "storageHash": "7267a661807ca33461b2983a53d21e98e58fcd7fd3c6c5deb7ec5604c4635353"
   },
   "execution": {
     "executionHash": "3332fcc89f22dbf379b9ed592fc6d1cd0bd317f37f93031202f0647809dce407",
