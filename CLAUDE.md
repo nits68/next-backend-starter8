@@ -46,11 +46,10 @@ This is a minimal **backend-only** Next.js App Router starter: there are no page
 ## Dependency / install notes
 
 - `npm i` is expected to finish with **no warnings and 0 vulnerabilities**. Keep it that way:
-  - `overrides.rolldown-plugin-dts` (`^0.30.5`) removes the deprecated `yuku-*` packages pulled in by `prisma` → `@prisma/composer-prisma-cloud` → `tsdown`.
-  - Known, accepted exception: `npm warn deprecated dts-resolver@3.0.0`. Every `rolldown-plugin-dts` that works with `rolldown@1.2.x` depends on it; 0.31.0 drops it but needs `rolldown@^1.5.0`, while `tsdown@0.22.14` (`~1.2.0`) and `alchemy` (`1.2.16`) pin 1.2. Do not bump the override to 0.31 (ERESOLVE peer warning). It goes away when Prisma updates `tsdown`.
+  - `overrides.tsdown` (`^0.23.10`) lifts `prisma` → `@prisma/composer-prisma-cloud` → `tsdown@0.22` (→ `rolldown-plugin-dts@0.30`), which pulls in the deprecated `yuku-*` packages and `dts-resolver@3.0.0`. `tsdown` is only a build tool there: nothing in Prisma imports it at runtime, so the newer major is safe. `tsdown@0.23` brings its own `rolldown@1.5` copy; `alchemy` keeps `rolldown@1.2.16` separately. Drop the override once Prisma depends on `tsdown@0.23+` itself.
   - `overrides.tar` lifts the vulnerable `tar@7` under `@vercel/nft` → `@mapbox/node-pre-gyp`.
   - `allowScripts.esbuild` approves esbuild's postinstall (npm 12 blocks unlisted install scripts and warns).
-- Prisma packages are pinned exactly (RC): `prisma` (CLI) `8.0.0-rc.42`, `@prisma/orm-*` `8.0.0-rc.28`. Bump them together.
+- Prisma packages are pinned exactly (RC): `prisma` (CLI) `8.0.0-rc.43`, `@prisma/orm-*` `8.0.0-rc.28`. Bump them together.
 - `typescript` stays on `^5.9`: `typescript-eslint` does not support TS 6.1+/7 yet, and `@prisma/orm-postgres` needs ≥ 5.9.
 
 ## Code style (enforced by lint/format, not just convention)

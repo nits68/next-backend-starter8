@@ -52,12 +52,12 @@
     "eslint-config-prettier": "^10",
     "eslint-plugin-simple-import-sort": "^14",
     "prettier": "^3",
-    "prisma": "8.0.0-rc.42",
+    "prisma": "8.0.0-rc.43",
     "typescript": "^5.9",
     "typescript-eslint": "^8"
   },
   "overrides": {
-    "rolldown-plugin-dts": "^0.30.5",
+    "tsdown": "^0.23.10",
     "tar": "^8.1.7"
   },
   "allowScripts": {

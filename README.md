@@ -151,7 +151,7 @@ A `react` és `react-dom` a Next.js kötelező peer függősége, ezért maradt.
 
 ## 7. Telepítési figyelmeztetések kezelése (`package.json`)
 
-- `overrides.rolldown-plugin-dts` – a Prisma CLI közvetett függősége (tsdown) elavult `yuku-*` csomagokat húzna be.
+- `overrides.tsdown` – a Prisma CLI közvetett függősége (`tsdown@0.22`) elavult csomagokat (`yuku-*`, `dts-resolver`) húzna be; a 0.23-as verzió már nem.
 - `overrides.tar` – az `@mapbox/node-pre-gyp` (Prisma CLI → `@vercel/nft`) sérülékeny `tar@7`-et használna.
 - `allowScripts.esbuild` – az npm 12 alapból blokkolja és jelzi a nem engedélyezett install scripteket.
 
