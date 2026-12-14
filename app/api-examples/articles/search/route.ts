@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { handleError } from "@/lib/handleError";
 import { db } from "@/prisma/db";
 
 // Keresés az 1:N kapcsolat mindkét oldalára adott feltétellel, pl.:
@@ -26,16 +27,6 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(data);
   } catch (error) {
-    if (error instanceof Error) {
-      return NextResponse.json(
-        {
-          message: error.message,
-          sqlState: "sqlState" in error ? error.sqlState : undefined,
-          constraint: "constraint" in error ? error.constraint : undefined,
-        },
-        { status: 400 },
-      );
-    }
-    return NextResponse.json({ message: "Adatbázis hiba!" }, { status: 500 });
+    handleError(error);
   }
 }

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import { handleError } from "@/lib/handleError";
+import { handleErrorZod } from "@/lib/handleErrorZod";
 import { articleCreateSchema } from "@/lib/validations/article";
 import { db } from "@/prisma/db";
 
@@ -31,6 +32,7 @@ export async function POST(request: NextRequest) {
     const newOne = await db.orm.public.Article.create(data);
     return NextResponse.json(newOne, { status: 201 });
   } catch (error) {
-    return handleError(error);
+    return handleErrorZod(error);
+    // return handleError(error);
   }
 }

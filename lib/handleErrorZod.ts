@@ -6,9 +6,12 @@ export function handleErrorZod(error: unknown) {
   if (error instanceof SyntaxError) {
     return NextResponse.json({ message: "Invalid JSON body" }, { status: 400 });
   }
+  
+  // Handle Zod validation errors:
   if (error instanceof z.ZodError) {
     return NextResponse.json({ errors: z.flattenError(error) }, { status: 400 });
   }
+
   if (error instanceof Error) {
     return NextResponse.json(
       {
