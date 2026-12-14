@@ -292,4 +292,4 @@ npx prisma db migrate --show
 npx prisma db migrate --no-advance-ref
 ```
 
-További részletek: `README.md` 9. és 10. pont, valamint a Prisma dokumentációja: https://www.prisma.io/docs/orm/migrations/how-migrations-work
+További részletek: `README.md` 3. pont, valamint a Prisma dokumentációja: https://www.prisma.io/docs/orm/migrations/how-migrations-work

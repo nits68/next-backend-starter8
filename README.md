@@ -18,7 +18,7 @@ Nincsenek benne oldalak, layout, CSS vagy kliensoldali kód – kizárólag Rout
 npm i
 ```
 
-Az `npm i` figyelmeztetés nélkül, 0 sebezhetőséggel fut le. A `postinstall` legenerálja a Next.js route típusokat (`next typegen`), és a `.claude/skills` mappába szinkronizálja a Prisma 8 agent skill-eket (Claude Code-hoz).
+Az `npm i` után a `postinstall` legenerálja a Next.js route típusokat (`next typegen`), és a `.claude/skills` mappába szinkronizálja a Prisma 8 agent skill-eket (Claude Code-hoz).
 
 Adatbázis-kapcsolat: másold le a `.env.example` állományt `.env` néven, és írd át a `DATABASE_URL`-t:
 
@@ -102,7 +102,7 @@ npm run db:update    # fejlesztői adatbázis igazítása a contracthoz
 npm run db:verify    # adatbázis ↔ contract ellenőrzés
 ```
 
-Éles adatbázishoz migrációkat érdemes használni (`npx prisma migration plan`, `npx prisma db migrate`). A `db init`/`db update` a `migrations/` mappába ír (refs, snapshotok) – valódi projektben ezt is commitold.
+Éles adatbázishoz migrációkat érdemes használni (`npx prisma migration plan`, `npx prisma db migrate`). A `db init` a `migrations/` mappába ír (refs, snapshotok) – valódi projektben ezt is commitold. Az `npm run db:update` a `--no-advance-ref` kapcsolóval fut, ezért nem ír a `migrations/` mappába.
 
 ## 4. Scriptek
 
@@ -144,18 +144,12 @@ A `.vscode/extensions.json` alapján a VS Code megnyitáskor felajánlja őket:
 
 - Oldalak, layout, `globals.css`, `public/`, favicon – nincs felhasználói felület.
 - Tailwind CSS, daisyUI, `prettier-plugin-tailwindcss`, lucide-react, react-hot-toast, Zustand, axios, Day.js – frontendes vagy itt felesleges csomagok (dátumokhoz a Prisma `DateTime` JavaScript `Date`-et ad vissza).
-- `eslint-config-next` – React/JSX szabályai itt nem kellenek, és az általa használt `eslint-plugin-react`/`jsx-a11y`/`import` hivatalosan még nem támogatja az ESLint 10-et (ezek okozták a peer dependency figyelmeztetéseket és az `overrides` blokkot).
+- `eslint-config-next` – React/JSX szabályai itt nem kellenek, és az általa használt `eslint-plugin-react`/`jsx-a11y`/`import` hivatalosan még nem támogatja az ESLint 10-et.
 - `cacheComponents`, `partialPrefetching`, `images.unoptimized` – oldalakhoz kapcsolódó beállítások.
 
 A `react` és `react-dom` a Next.js kötelező peer függősége, ezért maradt.
 
-## 7. Telepítési figyelmeztetések kezelése (`package.json`)
-
-- `overrides.tsdown` – a Prisma CLI közvetett függősége (`tsdown@0.22`) elavult csomagokat (`yuku-*`, `dts-resolver`) húzna be; a 0.23-as verzió már nem.
-- `overrides.tar` – az `@mapbox/node-pre-gyp` (Prisma CLI → `@vercel/nft`) sérülékeny `tar@7`-et használna.
-- `allowScripts.esbuild` – az npm 12 alapból blokkolja és jelzi a nem engedélyezett install scripteket.
-
-## 8. Linkek, dokumentációk
+## 7. Linkek, dokumentációk
 
 - [Next.js – Route Handlers](https://nextjs.org/docs/app/getting-started/route-handlers)
 - [Prisma 8 (ORM) dokumentáció](https://docs.prisma.io/docs/orm/v8)

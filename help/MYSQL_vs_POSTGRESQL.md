@@ -32,7 +32,7 @@ váltanak. A példák MySQL 8 és PostgreSQL 15+ szerint készültek.
 
 > **Tanulság:** PostgreSQL-ben a tábla- és oszlopnevek legyenek **kisbetűsek, `snake_case`**
 > írásmódúak (`created_at`, `author_id`), így sosem kell idézőjel. A Prisma contractban a
-> `@map("created_at")` köti össze a camelCase mezőnevet a snake_case oszloppal (README 7. pont).
+> `@map("created_at")` köti össze a camelCase mezőnevet a snake_case oszloppal (README 3. pont).
 
 ## 3. Adattípusok
 

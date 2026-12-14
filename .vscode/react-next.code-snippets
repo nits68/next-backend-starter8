@@ -3,6 +3,7 @@
     "scope": "javascript,typescript",
     "prefix": "íimport",
     "body": [
+      "import { or } from \"@prisma/orm-postgres/orm-client\";",
       "import { NextRequest, NextResponse } from \"next/server\";",
       "",
       "import { handleError } from \"@/lib/handleError\";",

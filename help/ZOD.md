@@ -132,7 +132,7 @@ const data = result.data;
 
 ## 9. A hiba formája a válaszban
 
-A `lib/handleError.ts` a `ZodError`-t `z.flattenError`-ral alakítja át, így ilyen választ kapsz
+A `lib/handleErrorZod.ts` a `ZodError`-t `z.flattenError`-ral alakítja át, így ilyen választ kapsz
 (400-as státusszal):
 
 ```json
@@ -206,7 +206,7 @@ export async function POST(request: NextRequest) {
     const newOne = await db.orm.public.Article.create(data);
     return NextResponse.json(newOne, { status: 201 });
   } catch (error) {
-    return handleError(error); // ZodError → 400
+    return handleErrorZod(error); // ZodError → 400
   }
 }
 ```

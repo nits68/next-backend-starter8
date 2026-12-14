@@ -51,13 +51,10 @@ A táblákat a `npm run db:init` ezzel a felhasználóval hozta létre, tehát
 - az API (route handlerek), a seed és a Prisma CLI ugyanúgy működik, mintha nem lenne `@@rls`,
 - a Neon Console **Tables** és **SQL Editor** nézete is mindent mutat (az is `neondb_owner`-ként fut).
 
-Akkor miért van ott? Két okból:
-
-1. **Supabase-kompatibilitás:** a Supabase az új táblákon automatikusan bekapcsolja az RLS-t.
-   `@@rls` nélkül a `db init` ki akarná kapcsolni, és hibával leáll (README 6.5).
-2. **Biztonság:** ha a táblákat más úton is elérhetővé tesszük, például a Neon **Data API**-val
-   (HTTP-n elérhető táblák, a Neon Console-ban kapcsolható be) vagy egy másik adatbázis-felhasználóval,
-   akkor az RLS miatt ők alapból semmit sem látnak, amíg szabályt nem írunk nekik.
+Akkor miért van ott? **Biztonság:** ha a táblákat más úton is elérhetővé tesszük, például a Neon
+**Data API**-val (HTTP-n elérhető táblák, a Neon Console-ban kapcsolható be) vagy egy másik
+adatbázis-felhasználóval, akkor az RLS miatt ők alapból semmit sem látnak, amíg szabályt nem írunk
+nekik.
 
 ## 4. Kipróbálás a Neon SQL Editorban
 
@@ -160,8 +157,7 @@ szabályok nem vonatkoznak. Ha az alkalmazás egy szabályokkal korlátozott sze
 
 - A `@@rls` maradjon **minden** modellen, az újakon is.
 - Ha kitörlöd, a `db update` ki akarná kapcsolni az RLS-t. Ezt a Prisma veszélyes műveletnek tekinti,
-  és csak külön engedéllyel (`--allow <Modell>`) hajtja végre. A Supabase-en pedig a táblák a
-  nyilvános kulccsal bárki számára elérhetővé válnának.
+  és csak külön engedéllyel (`--allow <Modell>`) hajtja végre.
 
 ## 8. Takarítás a kísérlet után
 
@@ -175,14 +171,13 @@ DROP ROLE diak;
 
 ## 9. Gyakori hibák
 
-| Hibaüzenet                                                            | Ok                                                   | Javítás                                    |
-| --------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------ |
-| `PSL_EXTENSION_TARGET_MODEL_MISSING_ATTRIBUTE`                        | a szabály modelljén nincs `@@rls`                    | `@@rls` a modellre                         |
-| `PSL_ROLE_BLOCK_OUTSIDE_UNBOUND_NAMESPACE`                            | a `role` blokk nem a `namespace unbound { }`-ban van | tedd bele                                  |
-| `MIGRATION.PLANNING_FAILED ... Disable row-level security` (Supabase) | hiányzik a `@@rls`                                   | `@@rls` minden modellre                    |
-| a `SELECT` 0 sort ad, nincs hiba                                      | RLS be van kapcsolva, nincs a szerepkörre szabály    | `policy_select` a szerepkörre              |
-| `permission denied for table ...`                                     | hiányzik a `GRANT`                                   | `GRANT SELECT, ... ON tabla TO szerepkor;` |
-| `role "diak" does not exist`                                          | a szerepkör nincs létrehozva az adatbázisban         | `CREATE ROLE diak NOLOGIN;`                |
+| Hibaüzenet                                     | Ok                                                   | Javítás                                    |
+| ---------------------------------------------- | ---------------------------------------------------- | ------------------------------------------ |
+| `PSL_EXTENSION_TARGET_MODEL_MISSING_ATTRIBUTE` | a szabály modelljén nincs `@@rls`                    | `@@rls` a modellre                         |
+| `PSL_ROLE_BLOCK_OUTSIDE_UNBOUND_NAMESPACE`     | a `role` blokk nem a `namespace unbound { }`-ban van | tedd bele                                  |
+| a `SELECT` 0 sort ad, nincs hiba               | RLS be van kapcsolva, nincs a szerepkörre szabály    | `policy_select` a szerepkörre              |
+| `permission denied for table ...`              | hiányzik a `GRANT`                                   | `GRANT SELECT, ... ON tabla TO szerepkor;` |
+| `role "diak" does not exist`                   | a szerepkör nincs létrehozva az adatbázisban         | `CREATE ROLE diak NOLOGIN;`                |
 
 ## 10. Összefoglalás
 

@@ -16,7 +16,7 @@ npm run format       # prettier check (no write)
 npm run format:fix   # prettier write
 npm run db:emit      # prisma contract emit -> prisma/contract.json + contract.d.ts
 npm run db:init      # create tables in an empty database and sign it
-npm run db:update    # move a dev database to the current contract
+npm run db:update    # move a dev database to the current contract (--no-advance-ref: writes no migrations/ ref or snapshot)
 npm run db:verify    # check the database against the contract
 npm run db:sign      # sign the database with the current contract
 npm run db:seed      # node --env-file=.env prisma/seed.ts (native TS type stripping)
@@ -43,12 +43,8 @@ This is a minimal **backend-only** Next.js App Router starter: there are no page
 - **Path alias**: `@/*` maps to the repo root (see `tsconfig.json`), e.g. `@/prisma/db`, `@/lib/handleError`.
 - **Env**: copy `.env.example` to `.env`; Next.js and the Prisma CLI both read `DATABASE_URL` from it. PostgreSQL 15+ is required.
 
-## Dependency / install notes
+## Dependency notes
 
-- `npm i` is expected to finish with **no warnings and 0 vulnerabilities**. Keep it that way:
-  - `overrides.tsdown` (`^0.23.10`) lifts `prisma` → `@prisma/composer-prisma-cloud` → `tsdown@0.22` (→ `rolldown-plugin-dts@0.30`), which pulls in the deprecated `yuku-*` packages and `dts-resolver@3.0.0`. `tsdown` is only a build tool there: nothing in Prisma imports it at runtime, so the newer major is safe. `tsdown@0.23` brings its own `rolldown@1.5` copy; `alchemy` keeps `rolldown@1.2.16` separately. Drop the override once Prisma depends on `tsdown@0.23+` itself.
-  - `overrides.tar` lifts the vulnerable `tar@7` under `@vercel/nft` → `@mapbox/node-pre-gyp`.
-  - `allowScripts.esbuild` approves esbuild's postinstall (npm 12 blocks unlisted install scripts and warns).
 - Prisma packages are pinned exactly (RC): `prisma` (CLI) `8.0.0-rc.43`, `@prisma/orm-*` `8.0.0-rc.28`. Bump them together.
 - `typescript` stays on `^5.9`: `typescript-eslint` does not support TS 6.1+/7 yet, and `@prisma/orm-postgres` needs ≥ 5.9.
 
