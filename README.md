@@ -7,7 +7,7 @@ Nincsenek benne oldalak, layout, CSS vagy kliensoldali kód – kizárólag Rout
 | ---------- | ----------------------------------------------------------------- |
 | Node.js    | 22.18+ / 24.11+ / 26+ (a Prisma 8 követelménye)                   |
 | Next.js    | 16.5.1                                                            |
-| Prisma     | CLI `8.0.0-rc.42`, ORM `@prisma/orm-postgres@8.0.0-rc.28`         |
+| Prisma     | CLI `8.0.0-rc.45`, ORM `@prisma/orm-postgres@8.0.0-rc.29`         |
 | PostgreSQL | 15 vagy újabb (a contract `postgres18` képességekre van hangolva) |
 | ESLint     | ^10 (flat config, `typescript-eslint`)                            |
 | TypeScript | ^5.9                                                              |
@@ -90,8 +90,8 @@ const authors = await db.orm.public.Author.orderBy((a) => a.id.asc())
   .all();
 const author = await db.orm.public.Author.include("articles").where({ id }).first(); // vagy null
 const created = await db.orm.public.Author.create({ email, name });
-const updated = await db.orm.public.Author.where({ id }).update({ name }); // vagy null
-const deleted = await db.orm.public.Author.where({ id }).delete(); // vagy null
+const updated = await db.orm.public.Author.where({ id }).updateFirst({ name }); // vagy null
+const deleted = await db.orm.public.Author.where({ id }).deleteFirst(); // vagy null
 ```
 
 Munkafolyamat a modell módosítása után:

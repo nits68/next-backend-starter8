@@ -145,13 +145,13 @@ számát adja.
 Amíg a `DATABASE_URL` a `neondb_owner` felhasználót használja, **semmit**: a tulajdonosra a
 szabályok nem vonatkoznak. Ha az alkalmazás egy szabályokkal korlátozott szerepkörrel csatlakozna:
 
-| Művelet                                                      | Eredmény                                                     |
-| ------------------------------------------------------------ | ------------------------------------------------------------ |
-| `.all()` lekérdezés                                          | csak a `using` szerint látható sorok                         |
-| `.where({ id }).first()` nem látható sorra                   | `null` → a route `404`-et ad                                 |
-| `.where({ id }).update(...)` / `.delete()` nem látható sorra | `null` (nem hiba!) → `404`                                   |
-| `withCheck`-et sértő `create` / `update`                     | hiba: `new row violates row-level security policy` (`42501`) |
-| nincs `GRANT` a táblára                                      | hiba: `permission denied for table ...` (`42501`)            |
+| Művelet                                                                | Eredmény                                                     |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `.all()` lekérdezés                                                    | csak a `using` szerint látható sorok                         |
+| `.where({ id }).first()` nem látható sorra                             | `null` → a route `404`-et ad                                 |
+| `.where({ id }).updateFirst(...)` / `.deleteFirst()` nem látható sorra | `null` (nem hiba!) → `404`                                   |
+| `withCheck`-et sértő `create` / `update`                               | hiba: `new row violates row-level security policy` (`42501`) |
+| nincs `GRANT` a táblára                                                | hiba: `permission denied for table ...` (`42501`)            |
 
 ## 7. Ne kapcsold ki!
 

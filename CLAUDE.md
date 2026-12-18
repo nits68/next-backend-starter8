@@ -37,7 +37,7 @@ This is a minimal **backend-only** Next.js App Router starter: there are no page
   - `prisma/contract.prisma` is the data contract (PSL, starts with `// use prisma-8`). After editing it run `npm run db:emit`; `prisma/contract.json` and `prisma/contract.d.ts` are generated, committed, and must not be edited by hand.
   - `prisma.config.ts` (root) configures the CLI: contract path, `postgres18` capabilities, `DATABASE_URL` from `.env` via `dotenv/config`, and `skills.agents: ["claude"]`.
   - `prisma/db.ts` exports the singleton `db` client (cached on `globalThis` in dev to survive HMR). Import it as `import { db } from "@/prisma/db"`. Never call `db.close()` in route handlers; only scripts such as `prisma/seed.ts` close it.
-  - Queries go through `db.orm.public.<Model>` (Postgres namespace is always required), e.g. `db.orm.public.User.where({ id }).first()`, `.include("posts")`, `.orderBy((u) => u.id.asc()).limit(n).offset(n).all()`, `.create({...})`, `.where({ id }).update({...})` / `.delete()` (return `null` when no row matched).
+  - Queries go through `db.orm.public.<Model>` (Postgres namespace is always required), e.g. `db.orm.public.User.where({ id }).first()`, `.include("posts")`, `.orderBy((u) => u.id.asc()).limit(n).offset(n).all()`, `.create({...})`, `.where({ id }).updateFirst({...})` / `.deleteFirst()` (return `null` when no row matched).
   - `@prisma/orm-postgres` is listed in `serverExternalPackages` in `next.config.ts`.
 - **Module system**: `package.json` has `"type": "module"`; `.ts` scripts run directly with Node's type stripping (that is why `allowImportingTsExtensions` is on and `prisma/seed.ts` imports `./db.ts`).
 - **Path alias**: `@/*` maps to the repo root (see `tsconfig.json`), e.g. `@/prisma/db`, `@/lib/handleError`.
@@ -45,7 +45,7 @@ This is a minimal **backend-only** Next.js App Router starter: there are no page
 
 ## Dependency notes
 
-- Prisma packages are pinned exactly (RC): `prisma` (CLI) `8.0.0-rc.43`, `@prisma/orm-*` `8.0.0-rc.28`. Bump them together.
+- Prisma packages are pinned exactly (RC): `prisma` (CLI) `8.0.0-rc.45`, `@prisma/orm-*` `8.0.0-rc.29`. Bump them together.
 - `typescript` stays on `^5.9`: `typescript-eslint` does not support TS 6.1+/7 yet, and `@prisma/orm-postgres` needs ≥ 5.9.
 
 ## Code style (enforced by lint/format, not just convention)

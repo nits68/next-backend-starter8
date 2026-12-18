@@ -48,7 +48,7 @@ export async function PATCH(request: NextRequest, { params }: Params) {
     // delete data.createdAt; // if exist field
     // delete data.updatedAt; // if exist field
 
-    const updated = await db.orm.public.Article.where({ id }).update(data);
+    const updated = await db.orm.public.Article.where({ id }).updateFirst(data);
     if (!updated) {
       return NextResponse.json({ message: "Nincs ilyen cikk!" }, { status: 404 });
     }
@@ -68,7 +68,7 @@ export async function DELETE(_request: NextRequest, { params }: Params) {
     if (!Number.isInteger(id) || id < 1) {
       return NextResponse.json({ message: "Hibás azonosító!" }, { status: 400 });
     }
-    const deleted = await db.orm.public.Article.where({ id }).delete();
+    const deleted = await db.orm.public.Article.where({ id }).deleteFirst();
     if (!deleted) {
       return NextResponse.json({ message: "Nincs ilyen cikk!" }, { status: 404 });
     }

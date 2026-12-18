@@ -232,11 +232,11 @@ Ha a migrációkat a saját gépeden már kipróbáltad, és most egy másik ada
 
 ```powershell
 npx prisma migration status
-npx prisma db migrate --show
+npx prisma db migrate --dry-run
 npx prisma db migrate --no-advance-ref
 ```
 
-- A `--show` csak megmutatja, mely migrációk futnának le, nem változtat semmit.
+- A `--dry-run` csak megmutatja, mely migrációk futnának le, nem változtat semmit.
 - A `--no-advance-ref` azért kell, mert a `db` ref a **fejlesztői** adatbázisodhoz tartozik. Kapcsoló nélkül a `db migrate` (és az `npm run migrate` is) a másik adatbázis állapotára állítaná át.
 - Egy üres adatbázison a `db migrate` az összes migrációt lefuttatja a baseline-tól kezdve.
 
@@ -247,7 +247,7 @@ npx prisma db migrate --no-advance-ref
 | `npx prisma migration list`                  | a lemezen lévő migrációk listája (adatbázis nélkül)                  |
 | `npx prisma migration show <mappanév>`       | egy migrációs csomag tartalma                                        |
 | `npx prisma migration status --from db`      | mint a `migration:status`, de adatbázis nélkül, a `db` refből számol |
-| `npx prisma db migrate --show`               | mely migrációk futnának le (nem változtat semmit)                    |
+| `npx prisma db migrate --dry-run`            | mely migrációk futnának le (nem változtat semmit)                    |
 | `npx prisma db verify`                       | megfelel-e az adatbázis a contractnak                                |
 | `npx prisma migration ref set db <mappanév>` | a `db` ref kézi átállítása egy migráció állapotára                   |
 
@@ -288,7 +288,7 @@ npx prisma db update --dry-run
 npx prisma db update
 
 # a migrációk futtatása egy másik adatbázison
-npx prisma db migrate --show
+npx prisma db migrate --dry-run
 npx prisma db migrate --no-advance-ref
 ```
 

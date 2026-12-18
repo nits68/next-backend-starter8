@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
     // Prisma által generált állományok
     "prisma/contract.d.ts",
     "prisma/contract.json",
+    // db init / db update által írt helyi állapotfájlok (snapshotok generált contract.d.ts-sel)
+    "migrations/**",
   ]),
   js.configs.recommended,
   tseslint.configs.recommended,

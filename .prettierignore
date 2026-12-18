@@ -5,3 +5,5 @@ out
 # Prisma által generált állományok
 prisma/contract.d.ts
 prisma/contract.json
+# Prisma 8 db init / db update helyi állapotfájljai
+migrations
