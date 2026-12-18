@@ -17,6 +17,8 @@
     "lint:fix": "eslint --fix",
     "format": "prettier --check --ignore-path .gitignore --ignore-path .prettierignore .",
     "format:fix": "prettier --write --ignore-path .gitignore --ignore-path .prettierignore .",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "db:emit": "prisma contract emit",
     "db:init": "prisma db init",
     "db:update": "prisma db update --no-advance-ref",
@@ -53,7 +55,8 @@
     "prettier": "^3",
     "prisma": "8.0.0-rc.45",
     "typescript": "^5.9",
-    "typescript-eslint": "^8"
+    "typescript-eslint": "^8",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "tsdown": "^0.23.10",

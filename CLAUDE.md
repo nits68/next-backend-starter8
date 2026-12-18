@@ -14,6 +14,7 @@ npm run lint         # eslint
 npm run lint:fix     # eslint --fix
 npm run format       # prettier check (no write)
 npm run format:fix   # prettier write
+npm test             # vitest run (test:watch: vitest watch mode)
 npm run db:emit      # prisma contract emit -> prisma/contract.json + contract.d.ts
 npm run db:init      # create tables in an empty database and sign it
 npm run db:update    # move a dev database to the current contract (--no-advance-ref: writes no migrations/ ref or snapshot)
@@ -24,7 +25,7 @@ npm run db:drop      # node --env-file=.env prisma/drop.ts: drops ALL tables/enu
 npm run db:studio    # Prisma Studio
 ```
 
-There is no test suite/framework configured in this repo currently. `tests.http` (VS Code REST Client, `{{baseUrl}}` from `.vscode/settings.json`) holds manual requests for every endpoint.
+Tests: Vitest (`vitest.config.ts`, `tests/*.test.ts`). They call the Route Handlers directly (no Next.js server), building `NextRequest` and the `params` Promise with `tests/helpers.ts`. They run against a real database (`TEST_DATABASE_URL`, else `DATABASE_URL`); `tests/globalSetup.ts` runs `prisma/seed.ts` before and after the run, and test files run sequentially (`fileParallelism: false`). A test that deletes or changes rows must not break another file's expectations about the seed data: create its own row first. `tests.http` (VS Code REST Client, `{{baseUrl}}` from `.vscode/settings.json`) holds manual requests for every endpoint.
 
 ## Architecture
 

@@ -57,6 +57,8 @@ prisma/
   drop.ts                  az adatbázis összes táblájának törlése
 prisma.config.ts           Prisma CLI konfiguráció (contract helye, DATABASE_URL)
 help/                      Prisma 8 / PostgreSQL jegyzetek (CHECK, dátumok, migráció, RLS, sémák)
+tests/                     automatikus végponttesztek (Vitest): a route handlereket közvetlenül hívják
+vitest.config.ts           Vitest konfiguráció (@/ alias, teszt adatbázis, seed előtte/utána)
 tests.http                 tesztkérések a VS Code REST Client bővítményhez
 ```
 
@@ -113,6 +115,7 @@ npm run db:verify    # adatbázis ↔ contract ellenőrzés
 | `npm run start`     | production szerver (:3000)                    |
 | `npm run lint`      | ESLint (`lint:fix` javítással)                |
 | `npm run format`    | Prettier ellenőrzés (`format:fix` javítással) |
+| `npm test`          | Vitest tesztek (`test:watch`: figyelő mód)    |
 | `npm run db:emit`   | `prisma contract emit`                        |
 | `npm run db:init`   | táblák létrehozása üres adatbázisban          |
 | `npm run db:update` | fejlesztői adatbázis igazítása a contracthoz  |
@@ -122,7 +125,19 @@ npm run db:verify    # adatbázis ↔ contract ellenőrzés
 | `npm run db:drop`   | az összes tábla törlése (`prisma/drop.ts`)    |
 | `npm run db:studio` | Prisma Studio a böngészőben                   |
 
-## 5. Ajánlott VS Code bővítmények
+## 5. Tesztek (Vitest)
+
+```bash
+npm test             # összes teszt egyszer
+npm run test:watch   # figyelő mód: módosításkor újrafut
+```
+
+- A `tests/*.test.ts` állományok a route handlereket (`GET`, `POST`, `PATCH`, `DELETE`) **közvetlenül hívják**, nem kell hozzá futó Next.js szerver. A kérést (`NextRequest`) és a dinamikus `params`-t a `tests/helpers.ts` állítja elő.
+- A tesztek **valódi adatbázison** futnak: a `TEST_DATABASE_URL`-en, ha meg van adva (környezeti változó vagy `.env`), különben a `DATABASE_URL`-en.
+- A tesztek előtt és után a `prisma/seed.ts` fut (`TRUNCATE` + mintaadatok), így a tesztek mindig ismert állapotból indulnak, és a végén az adatok visszaállnak. **Éles adatbázison soha ne futtasd!**
+- Bemutatott lehetőségek: `toMatchObject` (részleges egyezés), `expect.any()`, `toHaveProperty` (van-e ilyen kulcs), `it.each` (több bemenet), előkészítés közvetlenül az ORM-mel (`db.orm…create`).
+
+## 6. Ajánlott VS Code bővítmények
 
 A `.vscode/extensions.json` alapján a VS Code megnyitáskor felajánlja őket:
 
@@ -140,7 +155,7 @@ A `.vscode/extensions.json` alapján a VS Code megnyitáskor felajánlja őket:
 
 > A `Prisma.prisma` bővítmény a Prisma 7-es sémanyelvre készült; a Prisma 8-specifikus elemeket (pl. `@onCreate`, `@onUpdate`) hibának jelölheti. A Prisma 8 saját formázója: `npx prisma contract format`.
 
-## 6. Mi maradt ki a frontend sablonhoz képest, és miért
+## 7. Mi maradt ki a frontend sablonhoz képest, és miért
 
 - Oldalak, layout, `globals.css`, `public/`, favicon – nincs felhasználói felület.
 - Tailwind CSS, daisyUI, `prettier-plugin-tailwindcss`, lucide-react, react-hot-toast, Zustand, axios, Day.js – frontendes vagy itt felesleges csomagok (dátumokhoz a Prisma `DateTime` JavaScript `Date`-et ad vissza).
@@ -149,7 +164,7 @@ A `.vscode/extensions.json` alapján a VS Code megnyitáskor felajánlja őket:
 
 A `react` és `react-dom` a Next.js kötelező peer függősége, ezért maradt.
 
-## 7. Linkek, dokumentációk
+## 8. Linkek, dokumentációk
 
 - [Next.js – Route Handlers](https://nextjs.org/docs/app/getting-started/route-handlers)
 - [Prisma 8 (ORM) dokumentáció](https://docs.prisma.io/docs/orm/v8)

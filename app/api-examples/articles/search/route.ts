@@ -27,6 +27,6 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(data);
   } catch (error) {
-    handleError(error);
+    return handleError(error);
   }
 }
