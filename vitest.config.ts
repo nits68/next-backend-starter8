@@ -17,7 +17,12 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["tests/**/*.test.ts"],
-    env: { DATABASE_URL: databaseUrl ?? "" },
+    env: {
+      DATABASE_URL: databaseUrl ?? "",
+      // Better Auth (lib/auth.ts): ha a .env nem adja meg, egy csak tesztekhez használt érték
+      BETTER_AUTH_SECRET: env["BETTER_AUTH_SECRET"] ?? "csak-teszthez-hasznalt-titok-0123456789",
+      BETTER_AUTH_URL: env["BETTER_AUTH_URL"] ?? "http://localhost:3000",
+    },
     // a tesztfájlok ugyanazt az adatbázist módosítják, ezért egymás után futnak
     fileParallelism: false,
     // seed a tesztek előtt (ismert kiinduló állapot) és után (adatok visszaállítása)

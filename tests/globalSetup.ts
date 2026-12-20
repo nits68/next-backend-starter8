@@ -20,7 +20,7 @@ export default function setup(project: TestProject) {
     );
   }
 
-  // ismert kiinduló állapot: 15 szerző, 20 cikk (id-k 1-től)
+  // ismert kiinduló állapot: 15 szerző, 20 cikk (id-k 1-től), 2 felhasználó (admin, user)
   seed(databaseUrl);
 
   // a visszaadott függvény az összes teszt után fut: az adatok visszaállítása

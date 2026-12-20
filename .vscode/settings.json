@@ -31,6 +31,10 @@
   "workbench.editor.customLabels.patterns": {
     "**/app/**/route.ts": "${dirname}\\Route"
   },
+  // A REST Client ne küldje vissza a Better Auth session cookie-t: a tests.http Bearer tokennel
+  // dolgozik (mint egy mobilkliens). Cookie + hiányzó Origin esetén a Better Auth CSRF-védelme
+  // 403 MISSING_OR_NULL_ORIGIN hibát ad.
+  "rest-client.rememberCookiesForSubsequentRequests": false,
   "rest-client.environmentVariables": {
     "$shared": {
       "baseUrl": "http://localhost:3000"

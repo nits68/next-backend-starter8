@@ -26,6 +26,7 @@
     "db:sign": "prisma db sign",
     "db:drop": "node --env-file=.env prisma/drop.ts",
     "db:seed": "node --env-file=.env prisma/seed.ts",
+    "db:cleanup": "node --env-file=.env prisma/cleanup-sessions.ts",
     "db:infer1": "prisma contract infer",
     "db:infer2": "prisma contract emit && prisma db update --no-advance-ref",
     "db:studio": "prisma studio"
@@ -36,7 +37,9 @@
     "@prisma/orm-postgres": "8.0.0-rc.29",
     "@prisma/orm-target-postgres": "8.0.0-rc.29",
     "@prisma/orm-toolchain": "8.0.0-rc.29",
+    "better-auth": "1.7.31",
     "next": "16.5.3",
+    "nodemailer": "^10.6.8",
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -46,6 +49,7 @@
   "devDependencies": {
     "@eslint/js": "^10",
     "@types/node": "^24",
+    "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "dotenv": "^18",
@@ -60,7 +64,10 @@
   },
   "overrides": {
     "tsdown": "^0.23.10",
-    "tar": "^8.1.7"
+    "tar": "^8.1.7",
+    "better-auth": {
+      "prisma": "$prisma"
+    }
   },
   "allowScripts": {
     "esbuild": true

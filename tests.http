@@ -1,5 +1,126 @@
 # REST Client (humao.rest-client) tesztkérések – a baseUrl a .vscode/settings.json-ban van
 
+### ===== Hitelesítés (Better Auth) =====
+# Először futtasd a két bejelentkezést: a további kérések a válasz set-auth-token fejlécét
+# küldik vissza Bearer tokenként (ugyanígy, mint egy mobilalkalmazás).
+
+# @name loginUser
+POST {{baseUrl}}/api/auth/sign-in/email
+Content-Type: application/json
+
+{
+  "email": "user@pelda.hu",
+  "password": "User1234!"
+}
+
+###
+# @name loginAdmin
+POST {{baseUrl}}/api/auth/sign-in/email
+Content-Type: application/json
+
+{
+  "email": "admin@pelda.hu",
+  "password": "Admin1234!"
+}
+
+### Kijelentkezés (user)
+# A session törlődik, a loginUser tokenje érvénytelen lesz: utána futtasd újra a loginUser kérést.
+POST {{baseUrl}}/api/auth/sign-out
+Authorization: Bearer {{loginUser.response.headers.set-auth-token}}
+
+### Kijelentkezés (admin)
+# A session törlődik, a loginAdmin tokenje érvénytelen lesz: utána futtasd újra a loginAdmin kérést.
+POST {{baseUrl}}/api/auth/sign-out
+Authorization: Bearer {{loginAdmin.response.headers.set-auth-token}}
+
+### Bejelentkezett felhasználó és session
+GET {{baseUrl}}/api/auth/get-session
+Authorization: Bearer {{loginUser.response.headers.set-auth-token}}
+
+### Hibás jelszó (401)
+POST {{baseUrl}}/api/auth/sign-in/email
+Content-Type: application/json
+
+{
+  "email": "user@pelda.hu",
+  "password": "rossz-jelszo"
+}
+
+### Regisztráció (szerepkör: user)
+# A válaszban "token": null: előbb meg kell erősíteni az e-mail címet (lásd lent). A megerősítő
+# levél SMTP nélkül a "npm run dev" terminál kimenetébe kerül (lib/email.ts).
+POST {{baseUrl}}/api/auth/sign-up/email
+Content-Type: application/json
+
+{
+  "email": "nits.laszlo@jedlik.eu",
+  "password": "Jelszo1234!",
+  "name": "Nits László",
+  "callbackURL": "/api-examples/me"
+}
+
+### Szerepkör regisztrációkor nem adható meg (400)
+POST {{baseUrl}}/api/auth/sign-up/email
+Content-Type: application/json
+
+{
+  "email": "admin2@pelda.hu",
+  "password": "Jelszo1234!",
+  "name": "Nem admin",
+  "role": "admin"
+}
+
+### Felhasználók listája (csak admin)
+GET {{baseUrl}}/api/auth/admin/list-users
+Authorization: Bearer {{loginAdmin.response.headers.set-auth-token}}
+
+### Saját adatok és belépési módok (példa végpont, 401 token nélkül)
+GET {{baseUrl}}/api-examples/me
+Authorization: Bearer {{loginUser.response.headers.set-auth-token}}
+
+### A saját belépési módok a Better Auth végpontjával (account tábla)
+GET {{baseUrl}}/api/auth/list-accounts
+Authorization: Bearer {{loginUser.response.headers.set-auth-token}}
+
+### ===== E-mail cím megerősítése =====
+# 1. Futtasd a fenti "Regisztráció" kérést.
+# 2. A terminálban (vagy a postafiókban) megjelenik a levél a linkkel:
+#    http://localhost:3000/api/auth/verify-email?token=<TOKEN>&callbackURL=%2Fapi-examples%2Fme
+#    Böngészőben megnyitva megerősít, bejelentkeztet (süti), és a /api-examples/me-re irányít.
+#    Vagy másold a tokent ide, és futtasd az alábbi kérést.
+
+### Belépés megerősítés előtt (403 EMAIL_NOT_VERIFIED, és újra kiküldi a levelet)
+POST {{baseUrl}}/api/auth/sign-in/email
+Content-Type: application/json
+
+{
+  "email": "uj.felhasznalo@pelda.hu",
+  "password": "Jelszo1234!"
+}
+
+### Megerősítő levél újraküldése (mindig { "status": true }, hogy ne derüljön ki, létezik-e a cím)
+POST {{baseUrl}}/api/auth/send-verification-email
+Content-Type: application/json
+
+{
+  "email": "nits.laszlo@jedlik.eu",
+  "callbackURL": "/api-examples/me"
+}
+
+### Megerősítés a levélben kapott tokennel (callbackURL nélkül JSON választ ad, nem irányít át)
+# A token 1 óráig érvényes; hibás vagy lejárt token: 401 INVALID_TOKEN / TOKEN_EXPIRED
+@verifyToken = ide-masold-a-tokent
+GET {{baseUrl}}/api/auth/verify-email?token={{verifyToken}}
+
+### Belépés megerősítés után (200)
+POST {{baseUrl}}/api/auth/sign-in/email
+Content-Type: application/json
+
+{
+  "email": "uj.felhasznalo@pelda.hu",
+  "password": "Jelszo1234!"
+}
+
 ### ===== Article (cikk) =====
 
 ### Összes cikk (a szerzővel)
@@ -26,6 +147,7 @@ GET {{baseUrl}}/api-examples/articles/search?title=film
 ### Új cikk
 POST {{baseUrl}}/api-examples/articles
 Content-Type: application/json
+Authorization: Bearer {{loginUser.response.headers.set-auth-token}}
 
 {
   "title": "Új cikk",
@@ -36,6 +158,7 @@ Content-Type: application/json
 ### Új cikk nem létező szerzővel (400, sqlState: 23503)
 POST {{baseUrl}}/api-examples/articles
 Content-Type: application/json
+Authorization: Bearer {{loginUser.response.headers.set-auth-token}}
 
 {
   "title": "Hibás cikk",
@@ -45,6 +168,7 @@ Content-Type: application/json
 ### Új cikk az opcionális mezőkkel (published, rating, publishedAt)
 POST {{baseUrl}}/api-examples/articles
 Content-Type: application/json
+Authorization: Bearer {{loginUser.response.headers.set-auth-token}}
 
 {
   "title": "Közzétett cikk",
@@ -57,6 +181,7 @@ Content-Type: application/json
 ### CHECK hiba: rating nem 1-5 közötti (400, sqlState: 23514)
 POST {{baseUrl}}/api-examples/articles
 Content-Type: application/json
+Authorization: Bearer {{loginUser.response.headers.set-auth-token}}
 
 {
   "title": "Hibás értékelés",
@@ -67,6 +192,7 @@ Content-Type: application/json
 ### Ismeretlen mező a törzsben (400, unrecognized_keys)
 POST {{baseUrl}}/api-examples/articles
 Content-Type: application/json
+Authorization: Bearer {{loginUser.response.headers.set-auth-token}}
 
 {
   "title": "Ismeretlen mezővel",
@@ -77,10 +203,25 @@ Content-Type: application/json
 ### Cikk módosítása
 PATCH {{baseUrl}}/api-examples/articles/1
 Content-Type: application/json
+Authorization: Bearer {{loginUser.response.headers.set-auth-token}}
 
 {
   "content": "Módosított tartalom"
 }
 
-### Cikk törlése
+### Új cikk bejelentkezés nélkül (401)
+POST {{baseUrl}}/api-examples/articles
+Content-Type: application/json
+
+{
+  "title": "Token nélkül",
+  "authorId": 2
+}
+
+### Cikk törlése user szerepkörrel (403)
 DELETE {{baseUrl}}/api-examples/articles/1
+Authorization: Bearer {{loginUser.response.headers.set-auth-token}}
+
+### Cikk törlése (csak admin)
+DELETE {{baseUrl}}/api-examples/articles/1
+Authorization: Bearer {{loginAdmin.response.headers.set-auth-token}}

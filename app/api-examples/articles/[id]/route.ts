@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { handleError } from "@/lib/handleError";
 import { handleErrorZod } from "@/lib/handleErrorZod";
+import { requireRole, requireUser } from "@/lib/requireAuth";
 import { articleUpdateSchema } from "@/lib/validations/article";
 import { db } from "@/prisma/db";
 
@@ -29,8 +30,11 @@ export async function GET(_request: NextRequest, { params }: Params) {
 }
 
 // Rekord részleges módosítása (csak a kérésben megadott mezők változnak)
+// Csak bejelentkezett felhasználó (401, ha nincs session)
 export async function PATCH(request: NextRequest, { params }: Params) {
   try {
+    await requireUser(request);
+
     // dinamikus paraméter kiolvasása és ellenőrzése
     const p = await params;
     // csak pozitív egész szám fogadható el ("abc", "1.5", "-3", "0" → 400)
@@ -58,9 +62,11 @@ export async function PATCH(request: NextRequest, { params }: Params) {
   }
 }
 
-// Rekord törlése
-export async function DELETE(_request: NextRequest, { params }: Params) {
+// Rekord törlése: csak admin szerepkörrel (401, ha nincs session; 403, ha nem admin)
+export async function DELETE(request: NextRequest, { params }: Params) {
   try {
+    await requireRole(request, "admin");
+
     // dinamikus paraméter kiolvasása és ellenőrzése
     const p = await params;
     // csak pozitív egész szám fogadható el ("abc", "1.5", "-3", "0" → 400)

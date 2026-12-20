@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { handleError } from "@/lib/handleError";
 import { handleErrorZod } from "@/lib/handleErrorZod";
+import { requireUser } from "@/lib/requireAuth";
 import { articleCreateSchema } from "@/lib/validations/article";
 import { db } from "@/prisma/db";
 
@@ -17,9 +18,11 @@ export async function GET() {
   }
 }
 
-// Új rekord létrehozása
+// Új rekord létrehozása (csak bejelentkezett felhasználó: 401, ha nincs session)
 export async function POST(request: NextRequest) {
   try {
+    await requireUser(request);
+
     // Zod-al:
     const data = articleCreateSchema.parse(await request.json());
 

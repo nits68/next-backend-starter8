@@ -1,8 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 import { GET, POST } from "@/app/api-examples/articles/route";
 
-import { json, makeRequest } from "./helpers";
+import { json, makeRequest, signIn } from "./helpers";
 
 // /api-examples/articles  (GET: összes cikk, POST: új cikk)
 // A tesztek előtt a prisma/seed.ts 15 szerzőt és 20 cikket tölt be (id-k 1-től).
@@ -27,6 +27,12 @@ describe("GET /api-examples/articles", () => {
 });
 
 describe("POST /api-examples/articles", () => {
+  // a POST bejelentkezést igényel: egy "user" szerepkörű felhasználó tokenje
+  let token: string;
+  beforeAll(async () => {
+    token = await signIn("user@pelda.hu", "User1234!");
+  });
+
   it("létrehoz egy cikket: 201 és a mentett rekord", async () => {
     const body = {
       authorId: 2,
@@ -34,7 +40,7 @@ describe("POST /api-examples/articles", () => {
       rating: 3,
       publishedAt: "2026-12-01T10:00:00Z",
     };
-    const res = await POST(makeRequest("POST", "/api-examples/articles", body));
+    const res = await POST(makeRequest("POST", "/api-examples/articles", body, token));
     expect(res.status).toBe(201);
 
     const created = await json(res);
@@ -51,7 +57,7 @@ describe("POST /api-examples/articles", () => {
 
   it("ismeretlen mező és hibás érték esetén 400 a Zod hibalistával", async () => {
     const body = { authorId: 1, title: "", rating: 9, unknownField: true };
-    const res = await POST(makeRequest("POST", "/api-examples/articles", body));
+    const res = await POST(makeRequest("POST", "/api-examples/articles", body, token));
     expect(res.status).toBe(400);
 
     const data = await json(res);
@@ -64,7 +70,7 @@ describe("POST /api-examples/articles", () => {
 
   it("nem létező szerző esetén 400 az adatbázis idegen kulcs hibájával (23503)", async () => {
     const res = await POST(
-      makeRequest("POST", "/api-examples/articles", { authorId: 999, title: "Árva" }),
+      makeRequest("POST", "/api-examples/articles", { authorId: 999, title: "Árva" }, token),
     );
     expect(res.status).toBe(400);
     expect(await json(res)).toMatchObject({ sqlState: "23503" });

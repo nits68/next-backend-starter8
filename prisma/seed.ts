@@ -1,5 +1,27 @@
 /* eslint-disable no-console */
+import { hashPassword } from "better-auth/crypto";
+
 import { db } from "./db.ts";
+
+// Minta felhasználók a Better Auth-hoz (lib/auth.ts). Csak fejlesztéshez és a tesztekhez!
+// A jelszót a Better Auth formátumában hasheljük, és az account táblába kerül
+// (providerId: "credential" = e-mail + jelszavas belépés). Az id-ket itt mi adjuk meg.
+const USERS = [
+  {
+    id: "seed-admin",
+    email: "admin@pelda.hu",
+    name: "Admin",
+    role: "admin",
+    password: "Admin1234!",
+  },
+  {
+    id: "seed-user",
+    email: "user@pelda.hu",
+    name: "Felhasználó",
+    role: "user",
+    password: "User1234!",
+  },
+];
 
 // Minta szerzők (az email egyedi, @unique);
 const AUTHORS = [
@@ -210,15 +232,39 @@ const ARTICLES = [
 async function main() {
   // Minden tábla kiürítése, és az id sorozatok (sequence) visszaállítása 1-re, hogy újrafuttatás
   // után is 1-től kezdődjenek az id-k. (A deleteAll() csak a sorokat törli, a sorozatot nem.)
-  // Nyers SQL, ezért az adatbázisbeli táblaneveket használja (article, author).
+  // Nyers SQL, ezért az adatbázisbeli táblaneveket használja. A user foglalt szó, ezért idézőjelben.
   await db.query(
-    db.raw.sql`TRUNCATE TABLE article, author RESTART IDENTITY`.affectedCount().build(),
+    db.raw
+      .sql`TRUNCATE TABLE article, author, session, account, verification, "user" RESTART IDENTITY`
+      .affectedCount()
+      .build(),
   );
 
   await db.orm.public.Author.createAll(AUTHORS);
   await db.orm.public.Article.createAll(ARTICLES);
 
-  console.log(`Feltöltve: ${AUTHORS.length} szerző, ${ARTICLES.length} cikk`);
+  const now = new Date();
+  for (const e of USERS) {
+    await db.orm.public.User.create({
+      id: e.id,
+      email: e.email,
+      name: e.name,
+      role: e.role,
+      emailVerified: true,
+    });
+    await db.orm.public.Account.create({
+      id: `${e.id}-credential`,
+      accountId: e.id,
+      providerId: "credential",
+      userId: e.id,
+      password: await hashPassword(e.password),
+      updatedAt: now,
+    });
+  }
+
+  console.log(
+    `Feltöltve: ${AUTHORS.length} szerző, ${ARTICLES.length} cikk, ${USERS.length} felhasználó`,
+  );
   await db.close();
 }
 
