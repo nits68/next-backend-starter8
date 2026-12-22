@@ -34,7 +34,7 @@ This is a minimal **backend-only** Next.js App Router starter: there are no page
 - **API routes**: the example resource lives under `app/api-examples/articles/` (`route.ts`: `GET`/`POST`; `[id]/route.ts`: `GET`/`PATCH`/`DELETE`; `search/route.ts`: `GET ?title=&author=`). Responses use `NextResponse.json()`. Dynamic `[id]` segments are read from `params` (a Promise) and must be a positive integer, otherwise 400; missing rows → 404. Route Handlers are not cached (Cache Components is intentionally off).
 - **Validation**: Zod 4 schemas in `lib/validations/<model>.ts`. Create schemas use `z.strictObject` (unknown body keys → 400 `unrecognized_keys`); update schemas are `createSchema.partial()`. Call `schema.parse(await request.json())` inside the `try`.
 - **Error handling**: `lib/handleError.ts` — `SyntaxError` (bad JSON) → 400, `ZodError` → 400 with `z.flattenError`, any other `Error` → 400 with `message`/`sqlState`/`constraint`, anything else → 500. Wrap handler bodies in `try { … } catch (error) { return handleError(error); }`.
-- **Database: Prisma 8 (release candidate), PostgreSQL only.** This is NOT Prisma 7: there is no `schema.prisma`, no `@prisma/client`, no `prisma generate`. Read the bundled skill in `.claude/skills/prisma-8/` (synced on `postinstall` by `prisma skills sync`) before writing Prisma code.
+- **Database: Prisma 8 (8.0, published as `8.0.1`), PostgreSQL only.** This is NOT Prisma 7: there is no `schema.prisma`, no `@prisma/client`, no `prisma generate`. Read the bundled skill in `.claude/skills/prisma-8/` (synced on `postinstall` by `prisma skills sync`) before writing Prisma code.
   - `prisma/contract.prisma` is the data contract (PSL, starts with `// use prisma-8`). After editing it run `npm run db:emit`; `prisma/contract.json` and `prisma/contract.d.ts` are generated, committed, and must not be edited by hand.
   - `prisma.config.ts` (root) configures the CLI: contract path, `postgres18` capabilities, `DATABASE_URL` from `.env` via `dotenv/config`, and `skills.agents: ["claude"]`.
   - `prisma/db.ts` exports the singleton `db` client (cached on `globalThis` in dev to survive HMR). Import it as `import { db } from "@/prisma/db"`. Never call `db.close()` in route handlers; only scripts such as `prisma/seed.ts` close it.
@@ -46,7 +46,7 @@ This is a minimal **backend-only** Next.js App Router starter: there are no page
 
 ## Dependency notes
 
-- Prisma packages are pinned exactly (RC): `prisma` (CLI) `8.0.0-rc.45`, `@prisma/orm-*` `8.0.0-rc.29`. Bump them together.
+- Prisma packages are pinned exactly: `prisma` (CLI) and `@prisma/orm-*` are all `8.0.1`. Bump them together.
 - `typescript` stays on `^5.9`: `typescript-eslint` does not support TS 6.1+/7 yet, and `@prisma/orm-postgres` needs ≥ 5.9.
 
 ## Code style (enforced by lint/format, not just convention)
