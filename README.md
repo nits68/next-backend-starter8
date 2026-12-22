@@ -1,13 +1,13 @@
 # Next.js-backend-starter
 
-Csak backend API-k készítésére szolgáló Next.js (App Router) sablon **Prisma 8 (release candidate)** ORM-mel, **PostgreSQL** adatbázishoz.
+Csak backend API-k készítésére szolgáló Next.js (App Router) sablon **Prisma 8** ORM-mel, **PostgreSQL** adatbázishoz.
 Nincsenek benne oldalak, layout, CSS vagy kliensoldali kód – kizárólag Route Handler-ek (`app/**/route.ts`).
 
 | Eszköz      | Verzió                                                            |
 | ----------- | ----------------------------------------------------------------- |
 | Node.js     | 22.18+ / 24.11+ / 26+ (a Prisma 8 követelménye)                   |
 | Next.js     | 16.5.3                                                            |
-| Prisma      | CLI `8.0.0-rc.45`, ORM `@prisma/orm-postgres@8.0.0-rc.29`         |
+| Prisma      | CLI `prisma@8.0.1`, ORM `@prisma/orm-postgres@8.0.1`              |
 | PostgreSQL  | 15 vagy újabb (a contract `postgres18` képességekre van hangolva) |
 | ESLint      | ^10 (flat config, `typescript-eslint`)                            |
 | TypeScript  | ^5.9                                                              |
