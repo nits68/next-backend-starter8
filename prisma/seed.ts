@@ -23,7 +23,7 @@ const AUTHORS = [
 // Minta cikkek: a szerző id-jét (authorId, idegen kulcs) mi adjuk meg.
 // Opcionális mezők: published (közzétéve-e), rating (értékelés 1-5), publishedAt (közzététel ideje).
 // A CHECK szabály miatt a rating csak 1-5 vagy null lehet.
-// A DateTime mező (publishedAt) csak Date objektumot fogad el (szöveget nem).
+// A Date típusú mező (publishedAt) naptári dátum: "ÉÉÉÉ-HH-NN" szövegként írjuk és olvassuk.
 const ARTICLES = [
   {
     // id: 1,
@@ -32,7 +32,7 @@ const ARTICLES = [
     content: "A Körhinta minden alkalommal megríkat.",
     published: true,
     rating: 5,
-    publishedAt: new Date("2026-01-10T09:00:00Z"),
+    publishedAt: "2026-01-10",
   },
   {
     // id: 2,
@@ -41,7 +41,7 @@ const ARTICLES = [
     content: "A tanú lesz a következő film.",
     published: true,
     rating: 4,
-    publishedAt: new Date("2026-01-12T18:30:00Z"),
+    publishedAt: "2026-01-12",
   },
   {
     // id: 3,
@@ -59,7 +59,7 @@ const ARTICLES = [
     content: "Felnőttként is ugyanolyan jó.",
     published: true,
     rating: 5,
-    publishedAt: new Date("2026-02-01T08:00:00Z"),
+    publishedAt: "2026-02-01",
   },
   {
     // id: 5,
@@ -68,7 +68,7 @@ const ARTICLES = [
     content: "Vuk, Macskafogó, Fehérlófia.",
     published: true,
     rating: 3,
-    publishedAt: new Date("2026-02-03T12:00:00Z"),
+    publishedAt: "2026-02-03",
   },
   {
     // id: 6,
@@ -77,7 +77,7 @@ const ARTICLES = [
     content: "Nehéz, de fontos film.",
     published: true,
     rating: 5,
-    publishedAt: new Date("2026-02-14T20:00:00Z"),
+    publishedAt: "2026-02-14",
   },
   {
     // id: 7,
@@ -86,7 +86,7 @@ const ARTICLES = [
     content: "Melyik a kedvencetek?",
     published: true,
     rating: 4,
-    publishedAt: new Date("2026-03-01T10:15:00Z"),
+    publishedAt: "2026-03-01",
   },
   {
     // id: 8,
@@ -104,7 +104,7 @@ const ARTICLES = [
     content: "A budapesti metróban forgott.",
     published: true,
     rating: 4,
-    publishedAt: new Date("2026-03-20T07:45:00Z"),
+    publishedAt: "2026-03-20",
   },
   {
     // id: 10,
@@ -113,7 +113,7 @@ const ARTICLES = [
     content: "Szerintem a könyv jobb.",
     published: true,
     rating: 2,
-    publishedAt: new Date("2026-04-02T16:00:00Z"),
+    publishedAt: "2026-04-02",
   },
   {
     // id: 11,
@@ -122,7 +122,7 @@ const ARTICLES = [
     content: "Különleges hangulatú film.",
     published: true,
     rating: 5,
-    publishedAt: new Date("2026-04-18T19:30:00Z"),
+    publishedAt: "2026-04-18",
   },
   {
     // id: 12,
@@ -140,7 +140,7 @@ const ARTICLES = [
     content: "Az ötödik pecsét és a Valahol Európában.",
     published: true,
     rating: 4,
-    publishedAt: new Date("2026-05-05T11:00:00Z"),
+    publishedAt: "2026-05-05",
   },
   {
     // id: 14,
@@ -149,7 +149,7 @@ const ARTICLES = [
     content: "Hyppolit, a lakáj - örök klasszikus.",
     published: true,
     rating: 3,
-    publishedAt: new Date("2026-05-21T14:20:00Z"),
+    publishedAt: "2026-05-21",
   },
   {
     // id: 15,
@@ -158,7 +158,7 @@ const ARTICLES = [
     content: "A dalokat ma is dúdolom.",
     published: true,
     rating: null,
-    publishedAt: new Date("2026-06-10T09:00:00Z"),
+    publishedAt: "2026-06-10",
   },
   {
     // id: 16,
@@ -167,7 +167,7 @@ const ARTICLES = [
     content: "A húsleves-jelenet legendás.",
     published: true,
     rating: 4,
-    publishedAt: new Date("2026-07-01T17:00:00Z"),
+    publishedAt: "2026-07-01",
   },
   {
     // id: 17,
@@ -176,7 +176,7 @@ const ARTICLES = [
     content: "1982-ben nyert Oscart.",
     published: true,
     rating: 5,
-    publishedAt: new Date("2026-08-20T10:00:00Z"),
+    publishedAt: "2026-08-20",
   },
   {
     // id: 18,
@@ -203,7 +203,7 @@ const ARTICLES = [
     content: "A kőszívű ember fiai is nagyon jó.",
     published: true,
     rating: 4,
-    publishedAt: new Date("2026-10-05T08:30:00Z"),
+    publishedAt: "2026-10-05",
   },
 ];
 

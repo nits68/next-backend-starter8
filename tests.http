@@ -51,7 +51,7 @@ Content-Type: application/json
   "authorId": 3,
   "published": true,
   "rating": 4,
-  "publishedAt": "2026-11-21T10:00:00Z"
+  "publishedAt": "2026-11-21"
 }
 
 ### CHECK hiba: rating nem 1-5 közötti (400, sqlState: 23514)

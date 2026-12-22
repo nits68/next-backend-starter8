@@ -32,7 +32,7 @@ describe("POST /api-examples/articles", () => {
       authorId: 2,
       title: "Teszt cikk",
       rating: 3,
-      publishedAt: "2026-12-01T10:00:00Z",
+      publishedAt: "2026-12-01",
     };
     const res = await POST(makeRequest("POST", "/api-examples/articles", body));
     expect(res.status).toBe(201);
@@ -45,8 +45,8 @@ describe("POST /api-examples/articles", () => {
       title: "Teszt cikk",
       rating: 3,
     });
-    // a JSON-ban a dátum szövegként érkezik
-    expect(created.publishedAt).toBe("2026-12-01T10:00:00.000Z");
+    // a Date típus naptári dátum, szövegként (ÉÉÉÉ-HH-NN) érkezik
+    expect(created.publishedAt).toBe("2026-12-01");
   });
 
   it("ismeretlen mező és hibás érték esetén 400 a Zod hibalistával", async () => {

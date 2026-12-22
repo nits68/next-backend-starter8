@@ -20,6 +20,9 @@ export default defineConfig({
     env: { DATABASE_URL: databaseUrl ?? "" },
     // a tesztfájlok ugyanazt az adatbázist módosítják, ezért egymás után futnak
     fileParallelism: false,
+    // minden tesztfájl saját workert és saját db klienst kap (a tests/setup.ts fájlonként zárja);
+    // kifejezetten megadva, így a Vitest nem javasolja az isolate: false-t
+    isolate: true,
     // seed a tesztek előtt (ismert kiinduló állapot) és után (adatok visszaállítása)
     globalSetup: ["tests/globalSetup.ts"],
     // a tesztfájlonkénti adatbázis kapcsolat lezárása

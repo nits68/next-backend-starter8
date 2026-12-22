@@ -6,7 +6,7 @@ export const articleCreateSchema = z.strictObject({
   title: z.string().min(1, "The title must be at least 1 character long!").max(255, "The title can be at most 255 characters long!"),
   content: z.string().nullish(),
   published: z.boolean("The published flag must be a boolean value!").nullish(),
-  publishedAt: z.coerce.date("The publishedAt must be a valid date!").nullish(),
+  publishedAt: z.iso.date("The publishedAt must be a valid date (YYYY-MM-DD)!").nullish(),
   rating: z.number().int().min(1).max(5).nullish(),
 });
 

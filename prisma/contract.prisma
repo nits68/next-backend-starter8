@@ -24,7 +24,7 @@ model Article {
   updatedAt   DateTime  @onCreate(now()) @onUpdate(now()) @map("updated_at")
   published   Boolean?
   rating      Int?
-  publishedAt DateTime? @map("published_at")
+  publishedAt Date?     @map("published_at")
 
   // connection field:
   author      Author    @relation(fields: [authorId], references: [id])
